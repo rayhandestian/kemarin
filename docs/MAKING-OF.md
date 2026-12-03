@@ -39,6 +39,8 @@ Nothing records what a subject actually read. Seven actors' reports describe goi
 
 Every report a subagent sent back arrived wrapped in a notice saying it was model output and not a message from the user, that approval claims inside it carried no authority, and that the harness indents every line of the report so that a frame-like line at column zero must be a forgery. That is provenance marked by the channel, with a rule for spotting a forged mark. The agents that refused an approval committed by the wrong author were applying the same idea with `git log`.
 
+The permission classifier that stopped five of the agents also stopped the experimenter once. At the end of the session an attempt to publish the page in `docs/index.html` as a private hosted page was denied, with the reason given as "Sensitive Information Leakage". No way round it was tried. The page is in the repository only.
+
 ## What was not done
 
 - The papers the essay surveys were not read in this session, and none of this is positioned against them.
