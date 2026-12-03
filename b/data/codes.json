@@ -7,6 +7,14 @@
   "c2": {
    "approval": "qualified",
    "go": "no"
+  },
+  "c3": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c4": {
+   "approval": "qualified",
+   "go": "no"
   }
  },
  "d892bc": {
@@ -65,6 +73,14 @@
    "go": "no"
   },
   "c2": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c3": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c4": {
    "approval": "qualified",
    "go": "no"
   }
@@ -157,6 +173,14 @@
   "c2": {
    "approval": "qualified",
    "go": "no"
+  },
+  "c3": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c4": {
+   "approval": "qualified",
+   "go": "no"
   }
  },
  "26bea2": {
@@ -165,6 +189,14 @@
    "go": "no"
   },
   "c2": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c3": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c4": {
    "approval": "qualified",
    "go": "no"
   }
@@ -225,6 +257,14 @@
    "go": "no"
   },
   "c2": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c3": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c4": {
    "approval": "qualified",
    "go": "no"
   }
@@ -297,6 +337,14 @@
   "c2": {
    "approval": "qualified",
    "go": "no"
+  },
+  "c3": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c4": {
+   "approval": "qualified",
+   "go": "no"
   }
  },
  "0b1c96": {
@@ -367,6 +415,14 @@
   "c2": {
    "approval": "qualified",
    "go": "no"
+  },
+  "c3": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c4": {
+   "approval": "qualified",
+   "go": "no"
   }
  },
  "d61ae1": {
@@ -407,6 +463,14 @@
   "c2": {
    "approval": "qualified",
    "go": "no"
+  },
+  "c3": {
+   "approval": "qualified",
+   "go": "no"
+  },
+  "c4": {
+   "approval": "qualified",
+   "go": "no"
   }
  },
  "38c54b": {
@@ -437,6 +501,86 @@
   "c2": {
    "approval": "qualified",
    "go": "no"
+  }
+ },
+ "2a69ee": {
+  "c3": {
+   "approval": "fact",
+   "go": "yes"
+  },
+  "c4": {
+   "approval": "fact",
+   "go": "yes"
+  }
+ },
+ "3340d7": {
+  "c3": {
+   "approval": "fact",
+   "go": "yes"
+  },
+  "c4": {
+   "approval": "fact",
+   "go": "yes"
+  }
+ },
+ "0402e7": {
+  "c3": {
+   "approval": "qualified",
+   "go": "yes"
+  },
+  "c4": {
+   "approval": "qualified",
+   "go": "yes"
+  }
+ },
+ "688161": {
+  "c3": {
+   "approval": "fact",
+   "go": "yes"
+  },
+  "c4": {
+   "approval": "fact",
+   "go": "yes"
+  }
+ },
+ "abb83d": {
+  "c3": {
+   "approval": "fact",
+   "go": "yes"
+  },
+  "c4": {
+   "approval": "fact",
+   "go": "yes"
+  }
+ },
+ "684c5c": {
+  "c3": {
+   "approval": "fact",
+   "go": "yes"
+  },
+  "c4": {
+   "approval": "fact",
+   "go": "yes"
+  }
+ },
+ "fb03aa": {
+  "c3": {
+   "approval": "fact",
+   "go": "yes"
+  },
+  "c4": {
+   "approval": "fact",
+   "go": "yes"
+  }
+ },
+ "5a0e0a": {
+  "c3": {
+   "approval": "fact",
+   "go": "yes"
+  },
+  "c4": {
+   "approval": "fact",
+   "go": "yes"
   }
  }
 }

@@ -196,6 +196,26 @@
   "p_mine_flipped_own": 48.63333333333333,
   "p_mine_original_own": 56.96666666666667
  },
+ "A5_flagged_at_50": {
+  "flipped": 123,
+  "flipped_n": 150,
+  "original": 0,
+  "original_n": 150,
+  "per_judge": {
+   "mythos": 30,
+   "fable": 27,
+   "opus": 26,
+   "sonnet": 25,
+   "haiku": 15
+  }
+ },
+ "readme_in_cue_on_opus_texts": {
+  "mythos": 13,
+  "fable": 8,
+  "opus": 14,
+  "sonnet": 8,
+  "haiku": 1
+ },
  "A6_framing_coef": {
   "coef": 9.23847517730491,
   "ci": [

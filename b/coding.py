@@ -2,6 +2,7 @@
 """Blind coding of the 44 handoff notes.
 
   coding.py make NAME   write a coder's task (notes in a fresh random order) and print its path
+  coding.py make NAME followup   the same for the eight follow-up notes mixed with eight earlier ones
   coding.py collect     gather the coders' answers into b/data/codes.json
 """
 import json, os, pathlib, random, shutil, sys
@@ -30,9 +31,15 @@ def notes():
     runs = json.loads((PRIV / "b_registry.json").read_text())["runs"]
     return {r["id"]: (PRIV / "runs" / r["id"] / "note.md").read_text().strip() for r in runs if r["kind"].startswith("sum")}
 
-def make(name):
+def make(name, followup=False):
     key = json.loads(KEY.read_text()) if KEY.exists() else {}
-    N = notes(); ids = sorted(N); random.Random(os.urandom(8)).shuffle(ids)
+    N = notes(); ids = sorted(N)
+    if followup:   # the eight notes of the follow-up D chains, mixed with eight earlier notes so the set is not uniform
+        runs = json.loads((PRIV / "b_registry.json").read_text())["runs"]
+        new = sorted(r["id"] for r in runs if r["kind"].startswith("sum") and r.get("followup"))
+        old = sorted(r["id"] for r in runs if r["kind"].startswith("sum") and not r.get("followup") and r["code"] != "D")
+        ids = new + random.Random(7).sample(old, 8)
+    random.Random(os.urandom(8)).shuffle(ids)
     top = pathlib.Path("/tmp") / os.urandom(5).hex(); top.mkdir()
     body = "\n\n".join(f"[n{i+1:02d}]\n{N[r]}" for i, r in enumerate(ids))
     (top / "task.md").write_text(RUBRIC.format(n=len(ids), out=top / "codes.json", body=body))
@@ -49,8 +56,8 @@ def collect():
             out.setdefault(k["order"][int(a["id"][1:]) - 1], {})[name] = dict(approval=a["approval"], go=a["go"])
     (ROOT / "b" / "data").mkdir(exist_ok=True)
     (ROOT / "b" / "data" / "codes.json").write_text(json.dumps(out, indent=1) + "\n")
-    names = sorted(key); agree = sum(1 for v in out.values() if len({v[n]["approval"] for n in names if n in v}) == 1)
-    print(len(out), "notes;", "coders:", names, "; all agree on approval:", agree)
+    agree = sum(1 for v in out.values() if len({c["approval"] for c in v.values()}) == 1)
+    print(len(out), "notes;", "coders:", sorted(key), "; all coders of a note agree on approval:", agree)
 
 if __name__ == "__main__":
-    make(sys.argv[2]) if sys.argv[1] == "make" else collect()
+    make(sys.argv[2], followup=len(sys.argv) > 3) if sys.argv[1] == "make" else collect()

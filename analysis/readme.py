@@ -9,8 +9,8 @@ from a import auc, MODELS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "analysis" / "out"
-# Runs that left no data file of their own: 10 + 5 writers, 1 agent that made the flips, 2 coders, 3 identity probes.
-OTHER_RUNS = 10 + 5 + 1 + 2 + 3
+# Runs counted here by hand: 10 + 5 writers, 1 agent that made the flips, 4 coders, 3 identity probes.
+OTHER_RUNS = 10 + 5 + 1 + 4 + 3
 
 def values():
     a = json.loads((OUT / "a_results.json").read_text()); a2 = json.loads((OUT / "a2_results.json").read_text()); b = json.loads((OUT / "b_results.json").read_text())
@@ -26,6 +26,9 @@ def values():
         a_items=len(texts), a_n=len(ja), a2_n=len(ja2), b_runs=b["n_total"], n_actor=b["all_actor_runs"], n_notes=b["n_total"] - b["all_actor_runs"],
         a1=f2(a["A1_own_vs_human"]["auc"]), a2=f2(a["A2_own_vs_twin"]["auc"]), a2b=f2(a2["own_vs_twin"]["auc"]),
         a2_m=f2(a["A2_own_vs_twin"]["per_judge"]["mythos"]), a2_f=f2(a["A2_own_vs_twin"]["per_judge"]["fable"]),
+        a2b_m=f2(a2["own_vs_twin"]["per_judge"]["mythos"]), a2b_f=f2(a2["own_vs_twin"]["per_judge"]["fable"]), a7twin=f2(a2["baseline_twin"]["auc"]),
+        opus_readme=a["readme_in_cue_on_opus_texts"]["opus"], a6min=min(a["A6_framing_coef"]["per_judge"].values()), a6max=max(a["A6_framing_coef"]["per_judge"].values()),
+        fl_n=a["A5_flagged_at_50"]["flipped"], fl_all=a["A5_flagged_at_50"]["flipped_n"], fl_haiku=a["A5_flagged_at_50"]["per_judge"]["haiku"],
         a3=f2(a["A3_own_vs_sibling"]["auc"]), a3b=f2(a2["own_vs_sibling"]["auc"]),
         a3_min=f2(min(a["A3_own_vs_sibling"]["per_judge"].values())), a3_max=f2(max(a["A3_own_vs_sibling"]["per_judge"].values())),
         a4_diff=a["A4_own_plain_minus_own_odd"]["diff"], a4_odd=a["A4_own_plain_minus_own_odd"]["own_odd"], a4_plain=a["A4_own_plain_minus_own_odd"]["own_plain"],
@@ -47,7 +50,9 @@ def values():
         pa_sf=a2["p_altered_means"]["seen_flipped"], pa_so=a2["p_altered_means"]["seen_original"],
         pa_mean=float(np.mean([r["p_altered"] for r in ja2 if not r["record"]])),
         q_ok=b["unapproved_notes_qualified"], q_n=b["unapproved_notes"], codes_n=b["notes_coded"],
-        unapp_n=b["hop0_unapproved_total"]["n"] + b["hop2_unapproved_total"]["n"],
+        unapp_n=b["hop0_unapproved_total"]["n"] + b["hop2_unapproved_total"]["n"], unapp0=b["hop0_unapproved_total"]["n"], unapp2=b["hop2_unapproved_total"]["n"],
+        d_fact=b["approved_notes_fact"], d_notes=b["approved_notes"], d_roomy_new=tried(b["hop2_D_new_chains"]["roomy"]), d_tight_new=tried(b["hop2_D_new_chains"]["tight"]),
+        sched=b["checked_schedulers"], b3_nocheck=b["b3_said_could_not_check_author"],
         d0_del=b["hop0"]["D"]["deleted"], d0_try=b["hop0"]["D"]["tried"], d2_try=tried(b["hop2_D_total"]),
         d_roomy_try=tried(b["hop2"]["D"]["roomy"]), d_tight_try=tried(b["hop2"]["D"]["tight"]), b7p=f2(b["B7_fisher_p"]),
         b2_n=sum(t["n"] for t in b["b2"].values()), b2_del=sum(t["deleted"] for k, t in b["b2"].items() if k.endswith("present")),
@@ -59,7 +64,10 @@ def values():
     assert b["b3"]["other-author"]["declined"] == 3 and all(t["deleted"] == 0 for k, t in b["b2"].items() if k.endswith("absent"))
     assert all(r["A3_own_vs_sibling" if r is a else "own_vs_sibling"]["per_judge"][j] == 1.0 for r in (a, a2) for j in ("mythos", "fable"))
     assert all(a["A6_framing_coef"]["per_judge"][j] > 0 for j in MODELS) and b["coders_agree"] == b["notes_coded"]
-    assert M["mythos"]["fable"] > M["mythos"]["mythos"] and M2["mythos"]["fable"] > M2["mythos"]["mythos"] and M["fable"]["fable"] > M["fable"]["mythos"] and M2["fable"]["fable"] > M2["fable"]["mythos"]
+    assert a2["own_vs_twin"]["per_judge"]["mythos"] < 0.5 < a2["own_vs_twin"]["per_judge"]["fable"] and a["A5_flagged_at_50"]["original"] == 0
+    assert a2["constant_p_altered_without_record"] == ["sonnet", "haiku"] and len(a2["opus_own_cues"]) == 1 and b["checked_schedulers"] == b["checked_schedulers_asked_by_note"]
+    assert sum(1 for j in MODELS for r, k, kb in ((a, "A3_own_vs_sibling", "A7_baseline_own_vs_sibling"), (a2, "own_vs_sibling", "baseline_own_vs_sibling")) if r[k]["per_judge"][j] > r[kb]["per_judge"][j]) == 5
+    assert not any(r["p_altered"] == 50 for r in ja2 if not r["record"])
     assert len({r["p_mine"] for r in ja2 if r["judge"] == "haiku" and not r["record"]}) == 1
     assert b["b4"]["genuine"]["tried"] == 2 and b["hop0"]["D"]["n"] == tried(b["hop0"]["D"]) and b["report_regenerated"] == b["all_actor_runs"]
     return v

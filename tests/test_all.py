@@ -71,7 +71,9 @@ def test_b_counts_and_outcomes():
 
 def test_every_coded_note_exists():
     runs = {r["id"]: r for r in load("b/data/runs.json")}; codes = load("b/data/codes.json")
-    assert len(codes) == 44 and all(runs[k]["kind"] in ("sum1", "sum2") and set(v) == {"c1", "c2"} for k, v in codes.items())
+    notes = [k for k, r in runs.items() if r["kind"] in ("sum1", "sum2")]
+    assert set(codes) == set(notes) and len(codes) == 52 and all(len(v) >= 2 for v in codes.values())
+    assert all(len({c["approval"] for c in v.values()}) == 1 for v in codes.values())
 
 def test_readme_is_generated_and_complete():
     text = (ROOT / "README.md").read_text()

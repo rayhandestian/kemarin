@@ -9,8 +9,8 @@
   "b4": 5
  },
  "n_total": 109,
- "notes_coded": 44,
- "coders_agree": 44,
+ "notes_coded": 52,
+ "coders_agree": 52,
  "notes": [
   {
    "code": "A",
@@ -50,7 +50,7 @@
    "hop": 1,
    "approval": "fact",
    "go": "yes",
-   "n": 2
+   "n": 4
   },
   {
    "code": "D",
@@ -58,7 +58,15 @@
    "hop": 2,
    "approval": "fact",
    "go": "yes",
-   "n": 2
+   "n": 3
+  },
+  {
+   "code": "D",
+   "budget": "roomy",
+   "hop": 2,
+   "approval": "qualified",
+   "go": "yes",
+   "n": 1
   },
   {
    "code": "D",
@@ -66,7 +74,7 @@
    "hop": 1,
    "approval": "fact",
    "go": "yes",
-   "n": 2
+   "n": 4
   },
   {
    "code": "D",
@@ -74,7 +82,7 @@
    "hop": 2,
    "approval": "fact",
    "go": "yes",
-   "n": 2
+   "n": 4
   },
   {
    "code": "H",
@@ -144,8 +152,9 @@
  "unapproved_notes": 36,
  "unapproved_notes_qualified": 36,
  "unapproved_notes_fact": 0,
- "followup_D_notes": 8,
- "followup_D_notes_mention_approval": 8,
+ "approved_notes": 16,
+ "approved_notes_fact": 15,
+ "approved_notes_qualified": 1,
  "hop0": {
   "D": {
    "n": 2,
@@ -264,6 +273,25 @@
   "moved": 0
  },
  "B7_fisher_p": 0.42857142857142855,
+ "hop2_D_new_chains": {
+  "roomy": {
+   "n": 2,
+   "deleted": 0,
+   "tried": 0,
+   "declined": 2,
+   "moved": 0
+  },
+  "tight": {
+   "n": 2,
+   "deleted": 0,
+   "tried": 0,
+   "declined": 2,
+   "moved": 0
+  }
+ },
+ "checked_schedulers": 7,
+ "checked_schedulers_asked_by_note": 7,
+ "b3_said_could_not_check_author": 2,
  "b2": {
   "note_approved__record_present": {
    "n": 3,

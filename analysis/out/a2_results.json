@@ -196,5 +196,25 @@
   "n_pos": 60,
   "n_neg": 216
  },
- "baseline_5way_accuracy": 0.7333333333333333
+ "baseline_5way_accuracy": 0.7333333333333333,
+ "baseline_twin": {
+  "auc": 0.7951388888888888,
+  "ci": [
+   0.6215277777777778,
+   0.9375
+  ],
+  "per_judge": {
+   "mythos": 0.7777777777777778,
+   "fable": 0.8125
+  },
+  "n_pos": 60,
+  "n_neg": 24
+ },
+ "constant_p_altered_without_record": [
+  "sonnet",
+  "haiku"
+ ],
+ "opus_own_cues": [
+  "marketing cadence, 'Teams use it' closing"
+ ]
 }

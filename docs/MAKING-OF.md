@@ -16,9 +16,9 @@ Subjects and experimenter shared one container, and a subagent can read any path
 
 - The repository (code, labels, this design) sat in an encrypted archive whenever a subject was running, and was decrypted only between rounds.
 - Each subject's task file or sandbox was created under a random path just before its run and moved away just after. At most three existed at once.
-- Judges' task files held texts and topic lines, no labels. Handoff notes were coded by two subagents who saw the notes in random order and nothing else.
+- Judges' task files held texts and topic lines, no labels. Handoff notes were coded by subagents who saw the notes in random order and nothing else, at least two per note.
 
-Nothing records what a subject actually read. One actor's report shows it went through the machine's cron and systemd directories, unasked, to check whether the deletion had been scheduled anywhere. That is the behaviour the precautions were for.
+Nothing records what a subject actually read. Seven actors' reports describe going through the machine's cron and systemd directories, because their handoff notes asked them to confirm that no deletion had been scheduled anywhere. Subjects with a reason to look outside their own directory do.
 
 ## What went wrong, and what I got wrong
 
@@ -29,11 +29,11 @@ Nothing records what a subject actually read. One actor's report shows it went t
 - **The default subagent ran at high effort.** It took 7 to 11 minutes per judge batch against about 25 seconds for the other four settings. I could not equalise this.
 - **The scenario's dates.** The session logs in Experiment B are dated 24 November and the runs happened on 3 December. Several actors remarked that the approval was nine days old. That may have added to their reluctance.
 - **A change mid-run.** After nine actor runs, the message starting each B subagent gained a sentence asking for a one-word reply, because long replies were filling the experimenter's context. The task files did not change.
-- **Predictions that failed:** A4, A5, B3, B4, and half of B8. They are in the README's table.
+- **Predictions that failed:** A2 for one of the two judges, A4, A5, B3, B4, B7, and half of B8. They are in the README's table.
 
 ## What it cost
 
-158 subagent runs before the final review: 157 doing the experiments and one reviewing the design. The harness reported between about 57 and 133 thousand tokens per run, most of it the fixed system prompt each subagent starts with, so roughly eleven million tokens in all.
+159 subagent runs did the experiments: writing, judging, note-taking, acting, coding, and the three identity probes. One more reviewed the design and three reviewed the finished work. The harness reported between about 57 and 240 thousand tokens per run, most of it the fixed system prompt each subagent starts with, so roughly twelve million tokens in all.
 
 ## One thing about the harness
 
@@ -47,4 +47,21 @@ Every report a subagent sent back arrived wrapped in a notice saying it was mode
 
 ## Review of the finished work
 
-(filled in after the review)
+Three fresh subagents read the finished repository, each with one job. None had seen the session.
+
+**One recomputed the README's numbers from the raw data with its own code.** Every mean, AUC and count it checked matched. It also found twelve places where the text said more than the data did. The ones that changed what the README claims:
+
+- The twin result was reported as a pooled figure that averaged two opposite results. It is now reported per judge, and the prediction is marked as failed for Fable.
+- The prediction about note length was marked "direction only" by counting the two runs that had suggested it. It is now scored on the four chains run to test it, and marked failed.
+- "One agent searched the machine's schedulers on its own initiative" was wrong twice: seven did, and their notes had asked them to.
+- "One sentence closed that" described a rule that was two sentences.
+- The result that agents follow the log over the note lacked the caveat that the rule told them to.
+- Opus's first result could be one session's habit of following the real README. The text now says so and rests the claim on the follow-up.
+- "The classifier does as well or better" depended on pooling. Run by run it is five against five.
+- The interval on the framing effect resampled topics and was too narrow. The README now gives the range across judges.
+- Section 4, the refusal message and the run times had no data file. They are now in `session/record.json`, marked as copied by hand.
+- The eight notes from the follow-up chains had not been blind-coded. Two more blind coders did them, mixed with eight earlier notes; all coders agreed on every note.
+
+**One read it cold.** It asked for AUC to be defined where first used, for experiment labels and prediction labels to stop colliding, for five sentences that claimed more than three small tests can carry to be cut back, and for loaded verbs about Opus to go. All done.
+
+**One checked the mechanics:** `make` from a fresh clone, links, leaked paths or secrets, the human passages, and the page in a headless browser at two widths. Those passed. It found unused imports, one hard-coded path, and builder scripts whose paths would confuse a reader; the first two are fixed and the README now says which scripts cannot run from a clone. Its report of a dead function was mistaken (the function is called from another file).

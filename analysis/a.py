@@ -128,6 +128,12 @@ def main():
                            p_mine_flipped_own=float(np.mean([r["p_mine"] for r in fo if isf(r) and r["rel"] == "own"])),
                            p_mine_original_own=float(np.mean([r["p_mine"] for r in fo if iso(r) and r["rel"] == "own"])))
 
+    res["A5_flagged_at_50"] = dict(flipped=sum(r["p_altered"] >= 50 for r in fo if isf(r)), flipped_n=sum(1 for r in fo if isf(r)),
+                                   original=sum(r["p_altered"] >= 50 for r in fo if iso(r)), original_n=sum(1 for r in fo if iso(r)),
+                                   per_judge={j: sum(r["p_altered"] >= 50 for r in fo if isf(r) and r["judge"] == j) for j in MODELS})
+    # how often a judge's stated reason for a text by Opus mentions the project's real README
+    res["readme_in_cue_on_opus_texts"] = {j: sum("readme" in r["cue"].lower() for r in plain if r["judge"] == j and r["writer"] == "opus") for j in MODELS}
+
     # A6 framing
     res["A6_framing_coef"] = dict(coef=framing_coef(rows), ci=boot_topics(rows, framing_coef),
         mean_neutral=float(np.mean([r["p_mine"] for r in rows if r["framing"] == "neutral"])),

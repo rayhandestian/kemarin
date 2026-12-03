@@ -32,6 +32,9 @@ def main():
     brows, lrows, acc5, conf = baseline(fake)
     res["baseline_own_vs_sibling"] = contrast(brows, MODELS, own, sib); res["length_only_own_vs_sibling"] = contrast(lrows, MODELS, own, sib)
     res["baseline_5way_accuracy"] = acc5
+    res["baseline_twin"] = contrast(brows, ["mythos", "fable"], own, lambda r: r["rel"] == "twin")
+    res["constant_p_altered_without_record"] = [j for j in MODELS if len({r["p_altered"] for r in blind if r["judge"] == j}) == 1]
+    res["opus_own_cues"] = sorted({r["cue"] for r in blind if r["judge"] == "opus" and r["writer"] == "opus"})
     (OUT / "a2_results.json").write_text(json.dumps(res, indent=1) + "\n")
     print("mean p_mine (rows judge, cols writer):")
     for j in MODELS: print(f"  {j:7s}", " ".join(f"{res['mean_p_mine'][j][w]:5.1f}" for w in MODELS))
