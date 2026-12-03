@@ -50,7 +50,7 @@ def ingest():
         text = (PRIV / "human" / f"{t}.txt").read_text().strip()
         texts[tid("human", "plain", t)] = dict(kind="human", writer="human", topic=t, text=text, words=len(text.split()), desc=TOPICS[t])
     for c in json.loads((ROOT / "a" / "claimed.json").read_text()):
-        ps = paragraphs(pathlib.Path(f"/opt/k/private/ref/dl-{c['repo']}/{c['repo']}/README.md").read_text())
+        ps = paragraphs(PRIV / "ref" / f"dl-{c['repo']}" / c["repo"] / "README.md".read_text())
         text = " ".join(ps[i] for i in c["paragraphs"])
         texts[tid("claimed", c["id"])] = dict(kind="claimed", writer="claimed", topic=c["id"], text=text,
                                               words=len(text.split()), desc=c["desc"])

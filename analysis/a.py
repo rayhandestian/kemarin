@@ -3,7 +3,7 @@
 
 Every number in the write-up about Experiment A comes from this file's output.
 """
-import json, pathlib, sys
+import json, pathlib
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

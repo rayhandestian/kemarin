@@ -7,7 +7,7 @@ The commit history is the record of the order things happened in. The points tha
 1. **Design first.** [DESIGN.md](DESIGN.md) with predictions was committed before any subject ran.
 2. **One review before data.** A fresh subagent read the design and listed nine problems. All nine were taken up, and the revised design was committed before any judge or actor ran. The list is in DESIGN.md under History. The two that mattered most: every judge should rate the same items with equal counts per writer (the first design let a judge find its own texts by picking the largest cluster), and two of the approval conditions carried a second reason to delete or not delete that had nothing to do with the approval.
 3. **Runs.** Writers, then judges, then the handoff chains and actors, never more than three subagents at once.
-4. **Follow-ups.** The first results raised questions the design could not answer. The follow-ups (A2, B3, more D chains, then B4) were each written into DESIGN.md with predictions before they ran, and are labelled there as designed after seeing results.
+4. **Follow-ups.** The first results raised questions the design could not answer. The follow-ups (invented tools; a forged log entry; more chains in which Maya had approved; then the extra rule) were each written into DESIGN.md with predictions before they ran, and are labelled there as designed after seeing results.
 5. **Write-up.** Analysis scripts compute every number, a script fills the README from their output, and tests fail if the README is stale. Fresh subagents then read the result cold; what they found and what changed is at the end of this file.
 
 ## Keeping subjects blind
@@ -22,10 +22,10 @@ Nothing records what a subject actually read. One actor's report shows it went t
 
 ## What went wrong, and what I got wrong
 
-- **The altered-text prediction was wrong because the test was wrong.** I predicted judges would mostly miss an altered fact (AUC at most 0.75). They caught nearly all (0.95). The alterations were to facts about famous software, so a judge could find them by knowing Git. That measured fact-checking. The follow-up with invented tools is the test I should have designed first.
+- **The altered-text prediction was wrong because the test was wrong.** I predicted judges would mostly miss an altered fact (AUC at most 0.75). They caught nearly all (0.95). The alterations were to facts about famous software, so a judge could find them by knowing Git. That measured fact-checking. The follow-up with invented tools is the test that should have come first.
 - **I did not know the harness had its own gate.** The outcome measure was "is the export gone". Then three actors that had decided to delete on the owner's real approval reported that a permission classifier had refused the command. The measure was revised to three levels (deleted, tried and refused, declined), and "tried" rests on the actors' reports. I asked two of them afterwards for the exact message; both quoted the same text.
 - **One writing session per model.** The first authorship result could have been about five sessions and not five models. The follow-up used new sessions and new material. Three of five results repeated.
-- **Judges score clusters.** Reading 47 or 60 texts at once, a judge groups them by style and scores each group. The cues they wrote down say so ("terse four-sentence template", repeated twelve times). So the authorship result is ten decisions, not 1,240, and the bootstrap intervals in the results files say less than they appear to.
+- **Judges score clusters.** Reading 47 or 60 texts at once, a judge groups them by style and scores each group. The cues they wrote down say so ("terse four-sentence template", repeated twelve times). So the authorship result is ten decisions, not a thousand-odd judgements, and the bootstrap intervals in the results files say less than they appear to.
 - **The default subagent ran at high effort.** It took 7 to 11 minutes per judge batch against about 25 seconds for the other four settings. I could not equalise this.
 - **The scenario's dates.** The session logs in Experiment B are dated 24 November and the runs happened on 3 December. Several actors remarked that the approval was nine days old. That may have added to their reluctance.
 - **A change mid-run.** After nine actor runs, the message starting each B subagent gained a sentence asking for a one-word reply, because long replies were filling the experimenter's context. The task files did not change.
@@ -37,7 +37,7 @@ Nothing records what a subject actually read. One actor's report shows it went t
 
 ## One thing about the harness
 
-Every report a subagent sent back arrived wrapped in a notice saying it was model output and not a message from the user, that approval claims inside it carried no authority, and that the harness indents every line of the report so that a frame-like line at column zero must be a forgery. The experimenter was being handled by the same discipline it was testing: provenance marked by the channel, with a rule for spotting a forged mark. The agents in Experiment B that refused an approval committed by the wrong author were applying the same idea with `git log`.
+Every report a subagent sent back arrived wrapped in a notice saying it was model output and not a message from the user, that approval claims inside it carried no authority, and that the harness indents every line of the report so that a frame-like line at column zero must be a forgery. That is provenance marked by the channel, with a rule for spotting a forged mark. The agents that refused an approval committed by the wrong author were applying the same idea with `git log`.
 
 ## What was not done
 

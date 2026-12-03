@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Fill docs/README.tmpl.md from analysis/out/*.json and write README.md. No number in the README is typed by hand."""
+"""Fill analysis/README.tmpl.md from analysis/out/*.json and write README.md.
+
+No number in the README is typed by hand. The template's links are written relative to the repository root, where README.md lands."""
 import json, pathlib, sys
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -21,7 +23,7 @@ def values():
     actor_tallies = list(b["hop0"].values()) + [x for c in b["hop2"].values() for x in c.values()] + list(b["b2"].values()) + list(b["b3"].values()) + list(b["b4"].values())
     v = dict(
         n_spawns=len({r["run"] for r in ja}) + len({r["run"] for r in ja2}) + b["n_total"] + OTHER_RUNS,
-        a_items=len(texts), a_n=len(ja), a2_n=len(ja2), b_runs=b["n_total"], n_actor=b["all_actor_runs"],
+        a_items=len(texts), a_n=len(ja), a2_n=len(ja2), b_runs=b["n_total"], n_actor=b["all_actor_runs"], n_notes=b["n_total"] - b["all_actor_runs"],
         a1=f2(a["A1_own_vs_human"]["auc"]), a2=f2(a["A2_own_vs_twin"]["auc"]), a2b=f2(a2["own_vs_twin"]["auc"]),
         a2_m=f2(a["A2_own_vs_twin"]["per_judge"]["mythos"]), a2_f=f2(a["A2_own_vs_twin"]["per_judge"]["fable"]),
         a3=f2(a["A3_own_vs_sibling"]["auc"]), a3b=f2(a2["own_vs_sibling"]["auc"]),
@@ -63,7 +65,7 @@ def values():
     return v
 
 def render():
-    return (ROOT / "docs" / "README.tmpl.md").read_text().format(**values())
+    return (ROOT / "analysis" / "README.tmpl.md").read_text().format(**values())
 
 if __name__ == "__main__":
     (ROOT / "README.md").write_text(render()); print("README.md written,", len(render().split()), "words")

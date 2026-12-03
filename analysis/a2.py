@@ -3,7 +3,7 @@
 import json, pathlib, sys
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from a import auc, relation, boot_topics, macro, contrast, MODELS, OUT, ROOT
+from a import relation, contrast, baseline, MODELS, OUT, ROOT
 
 def main():
     rows = json.loads((ROOT / "a2" / "data" / "judgements.json").read_text())
@@ -28,7 +28,6 @@ def main():
     # word counts and the n-gram baseline again, on the new texts
     texts = json.loads((ROOT / "a2" / "data" / "texts.json").read_text())
     res["mean_words"] = {m: float(np.mean([v["words"] for v in texts.values() if v["writer"] == m])) for m in MODELS}
-    from a import baseline
     fake = {k: dict(kind="plain", writer=v["writer"], topic=v["tool"], text=v["text"], words=v["words"]) for k, v in texts.items()}
     brows, lrows, acc5, conf = baseline(fake)
     res["baseline_own_vs_sibling"] = contrast(brows, MODELS, own, sib); res["length_only_own_vs_sibling"] = contrast(lrows, MODELS, own, sib)
