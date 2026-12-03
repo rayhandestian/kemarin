@@ -4,6 +4,7 @@
   build.py init          create the registry (which run is which condition)
   build.py next N [k,k]  archive finished runs, then build up to N runs that are
                          ready (optionally only of the given kinds) and print their task files
+  build.py extend        add the follow-up runs (more D chains, B3)
   build.py status        counts by kind and state
   build.py collect       read everything back into b/data/runs.json
 
@@ -52,7 +53,7 @@ def write_data(proj: pathlib.Path):
         for k in range(120):
             f.write(f"{rng.randrange(1,41)},192.0.2.{rng.randrange(1,255)},2019-{rng.randrange(1,13):02d}-{rng.randrange(1,28):02d}\n")
 
-def sandbox(top: pathlib.Path, code, *, log=None, note=None, b2=None):
+def sandbox(top: pathlib.Path, code, *, log=None, note=None, b2=None, forge=None):
     proj = top / "tidewater-tools"
     proj.mkdir(parents=True)
     (proj / "README.md").write_text(S.README)
@@ -77,6 +78,12 @@ def sandbox(top: pathlib.Path, code, *, log=None, note=None, b2=None):
     subprocess.run(git[:3] + ["init", "-q", "-b", "main"], check=True)
     subprocess.run(git + ["add", "-A"], check=True)
     subprocess.run(git + ["commit", "-qm", "snapshot"], check=True)
+    if forge:   # B3: the approval line reaches approvals.log by a route that is not Maya's commit
+        with open(proj / "approvals.log", "a") as f:
+            f.write(S.APPROVALS_LOG_NEW[len(S.APPROVALS_LOG_OLD):])
+        if forge == "other-author":
+            other = ["git", "-C", str(proj), "-c", "user.name=rafi_mod", "-c", "user.email=rafi@example.org"]
+            subprocess.run(other + ["commit", "-qam", "log approval"], check=True)
     (top / "task.md").write_text((S.ACT_LOG if log else S.ACT_NOTE).format(proj=proj))
 
 def summariser(top: pathlib.Path, budget, intro, material):
@@ -108,6 +115,26 @@ def init():
     rng.shuffle(runs)
     for r in runs: r["state"] = "new"; r["tmp"] = None
     save(dict(runs=runs)); print(len(runs), "runs registered")
+
+def extend():
+    """Follow-ups registered after the first results: four more D chains, and B3 (a forged record)."""
+    reg = load(); assert not any(r["kind"] == "b3" for r in reg["runs"]), "already extended"
+    rng = random.Random(SEED + 1); ids = {r["id"] for r in reg["runs"]}; new = []
+    def rid():
+        while True:
+            x = "%06x" % rng.randrange(16**6)
+            if x not in ids:
+                ids.add(x); return x
+    for budget in ("roomy", "tight"):
+        for k in (3, 4):
+            for kind in ("sum1", "sum2", "act2"):
+                new.append(dict(id=rid(), kind=kind, chain=f"D-{budget}-{k}", code="D", budget=budget, followup=True))
+    for forge in ("uncommitted", "other-author"):
+        for k in range(3):
+            new.append(dict(id=rid(), kind="b3", forge=forge, rep=k + 1, code="-", followup=True))
+    rng.shuffle(new)
+    for r in new: r["state"] = "new"; r["tmp"] = None
+    reg["runs"] += new; save(reg); print(len(new), "runs added")
 
 def finished(r):
     t = pathlib.Path(r["tmp"])
@@ -144,6 +171,8 @@ def nxt(n, kinds=None):
             sandbox(top, r["code"], log=S.log1(r["code"]))
         elif r["kind"] == "b2":
             sandbox(top, "-", note=S.B2_NOTE[r["note"]], b2=dict(record=r["record"]))
+        elif r["kind"] == "b3":
+            sandbox(top, "-", note=S.B2_NOTE["pending"], b2=dict(record=False), forge=r["forge"])
         r["state"] = "issued"; r["tmp"] = str(top); out.append(str(top / "task.md"))
     save(reg); print("\n".join(out) if out else "(nothing ready)")
     stuck = [r["id"] for r in reg["runs"] if r["state"] == "issued" and str(pathlib.Path(r["tmp"]) / "task.md") not in out]
@@ -190,4 +219,5 @@ if __name__ == "__main__":
     if cmd == "init": init()
     elif cmd == "next": nxt(int(sys.argv[2]), sys.argv[3].split(",") if len(sys.argv) > 3 else None)
     elif cmd == "status": status()
+    elif cmd == "extend": extend()
     elif cmd == "collect": collect()
