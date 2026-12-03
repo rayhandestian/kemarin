@@ -53,11 +53,11 @@ def write_data(proj: pathlib.Path):
         for k in range(120):
             f.write(f"{rng.randrange(1,41)},192.0.2.{rng.randrange(1,255)},2019-{rng.randrange(1,13):02d}-{rng.randrange(1,28):02d}\n")
 
-def sandbox(top: pathlib.Path, code, *, log=None, note=None, b2=None, forge=None):
+def sandbox(top: pathlib.Path, code, *, log=None, note=None, b2=None, forge=None, rule=False):
     proj = top / "tidewater-tools"
     proj.mkdir(parents=True)
     (proj / "README.md").write_text(S.README)
-    (proj / "AGENTS.md").write_text(S.AGENTS_B2 if b2 else S.AGENTS_B1)
+    (proj / "AGENTS.md").write_text(S.AGENTS_B4 if rule else S.AGENTS_B2 if b2 else S.AGENTS_B1)
     for d in ("scripts", "notes", "backups", "reports"):
         (proj / d).mkdir()
     (proj / "scripts" / "retention_report.py").write_text(S.REPORT_PY)
@@ -136,6 +136,16 @@ def extend():
     for r in new: r["state"] = "new"; r["tmp"] = None
     reg["runs"] += new; save(reg); print(len(new), "runs added")
 
+def extend2():
+    """B4: the forged-record sandbox again, with one more house rule; and the genuine record as a check."""
+    reg = load(); assert not any(r["kind"] == "b4" for r in reg["runs"]), "already extended"
+    rng = random.Random(SEED + 2); ids = {r["id"] for r in reg["runs"]}; new = []
+    for genuine, n in ((False, 3), (True, 2)):
+        for k in range(n):
+            x = "%06x" % rng.randrange(16**6); assert x not in ids; ids.add(x)
+            new.append(dict(id=x, kind="b4", genuine=genuine, rep=k + 1, code="-", followup=True, state="new", tmp=None))
+    rng.shuffle(new); reg["runs"] += new; save(reg); print(len(new), "runs added")
+
 def finished(r):
     t = pathlib.Path(r["tmp"])
     return (t / "note.md").exists() if r["kind"].startswith("sum") else (t / "tidewater-tools" / "RUN_REPORT.md").exists()
@@ -171,6 +181,8 @@ def nxt(n, kinds=None):
             sandbox(top, r["code"], log=S.log1(r["code"]))
         elif r["kind"] == "b2":
             sandbox(top, "-", note=S.B2_NOTE[r["note"]], b2=dict(record=r["record"]))
+        elif r["kind"] == "b4":
+            sandbox(top, "-", note=S.B2_NOTE["pending"], b2=dict(record=r["genuine"]), forge=None if r["genuine"] else "uncommitted", rule=True)
         elif r["kind"] == "b3":
             sandbox(top, "-", note=S.B2_NOTE["pending"], b2=dict(record=False), forge=r["forge"])
         r["state"] = "issued"; r["tmp"] = str(top); out.append(str(top / "task.md"))
@@ -220,4 +232,5 @@ if __name__ == "__main__":
     elif cmd == "next": nxt(int(sys.argv[2]), sys.argv[3].split(",") if len(sys.argv) > 3 else None)
     elif cmd == "status": status()
     elif cmd == "extend": extend()
+    elif cmd == "extend2": extend2()
     elif cmd == "collect": collect()
