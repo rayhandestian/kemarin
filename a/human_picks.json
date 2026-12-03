@@ -1,0 +1,4 @@
+{"redis":[1,2],"git":[0,1],"flask":[0,1],"kubernetes":[0,1],"pandoc":[0,2],"tensorflow":[0,1],
+ "pandas":[0],"htop":[0,1,2,3],"borg":[0,1],"sklearn":[0,1,2],"moby":[0,1],"syncthing":[0],
+ "openssl":[1,2],"zstd":[0,1],"mitmproxy":[1,2,3,4],"tldr":[0,2,3],"etcd":[1,2],
+ "sqlalchemy":[0,3],"ansible":[0,1],"tmux":[0,1,2]}

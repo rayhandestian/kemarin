@@ -1,0 +1,247 @@
+[
+ {
+  "topic": "redis",
+  "repo": "redis/redis",
+  "tag": "6.2.0",
+  "path": "README.md",
+  "paragraphs": [
+   1,
+   2
+  ],
+  "words": 97,
+  "sha256": "58723dca655eac59875c27633d3dfec5ee63b87fca713cc5201c89ecee0935e5"
+ },
+ {
+  "topic": "git",
+  "repo": "git/git",
+  "tag": "v2.30.0",
+  "path": "README.md",
+  "paragraphs": [
+   0,
+   1
+  ],
+  "words": 69,
+  "sha256": "6c8245bc4f7b8829a934d8f65b46019dc7b808fab4fc0bbd5bf17b8a2b5552c9"
+ },
+ {
+  "topic": "flask",
+  "repo": "pallets/flask",
+  "tag": "1.1.2",
+  "path": "README.rst",
+  "paragraphs": [
+   0,
+   1
+  ],
+  "words": 90,
+  "sha256": "8a3d40f58f5fc11d298e4f207af1e28992c4065768eb3e2d34bf3afa01fef87d"
+ },
+ {
+  "topic": "kubernetes",
+  "repo": "kubernetes/kubernetes",
+  "tag": "v1.20.0",
+  "path": "README.md",
+  "paragraphs": [
+   0,
+   1
+  ],
+  "words": 59,
+  "sha256": "361ad5e749fabe208f06bc456f5607ee71677b02724ac7185e04b2fbeba8e250"
+ },
+ {
+  "topic": "pandoc",
+  "repo": "jgm/pandoc",
+  "tag": "2.11.4",
+  "path": "README.md",
+  "paragraphs": [
+   0,
+   2
+  ],
+  "words": 106,
+  "sha256": "91a949506be8da7bd1425a0a108e44fe3c4752ea90d78bf9118d243c12ef76fc"
+ },
+ {
+  "topic": "tensorflow",
+  "repo": "tensorflow/tensorflow",
+  "tag": "v2.4.0",
+  "path": "README.md",
+  "paragraphs": [
+   0,
+   1
+  ],
+  "words": 84,
+  "sha256": "9ef1c8071e3855fc6a13a31a0e2faf97e89cbde2d4d5fa40c194284616d8d495"
+ },
+ {
+  "topic": "pandas",
+  "repo": "pandas-dev/pandas",
+  "tag": "v1.2.0",
+  "path": "README.md",
+  "paragraphs": [
+   0
+  ],
+  "words": 78,
+  "sha256": "334cdb9f33f5b629689acbf04eea496d43eb483ab576bfb0f687d24ee44e380b"
+ },
+ {
+  "topic": "htop",
+  "repo": "htop-dev/htop",
+  "tag": "3.0.5",
+  "path": "README",
+  "paragraphs": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "words": 62,
+  "sha256": "c75c8fe70a640e362e70316e89b797c4ea461d006de174f93f0202a9477876a7"
+ },
+ {
+  "topic": "borg",
+  "repo": "borgbackup/borg",
+  "tag": "1.1.15",
+  "path": "README.rst",
+  "paragraphs": [
+   0,
+   1
+  ],
+  "words": 61,
+  "sha256": "f25a0124fdf2066f4ed7c3c083633918c5e69b142d7487deaa6e599181797b17"
+ },
+ {
+  "topic": "tldr",
+  "repo": "tldr-pages/tldr",
+  "tag": "v1.3",
+  "path": "README.md",
+  "paragraphs": [
+   0,
+   2,
+   3
+  ],
+  "words": 63,
+  "sha256": "de3af17385a1b73f27a411225a3ebeb141da4e097e402025e6c265c6a5a74710"
+ },
+ {
+  "topic": "ansible",
+  "repo": "ansible/ansible",
+  "tag": "v2.10.5",
+  "path": "README.rst",
+  "paragraphs": [
+   0,
+   1
+  ],
+  "words": 73,
+  "sha256": "d6fe1b413b247a10c29c5609ffe5fb1eacd71bbf56bc85ed0d5bd1204526a527"
+ },
+ {
+  "topic": "mitmproxy",
+  "repo": "mitmproxy/mitmproxy",
+  "tag": "v6.0.2",
+  "path": "README.rst",
+  "paragraphs": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "words": 61,
+  "sha256": "5f408535b6d6737738f0f3017121c2b533ec32ab5e7b183e37d609a4f15fb9ca"
+ },
+ {
+  "topic": "sklearn",
+  "repo": "scikit-learn/scikit-learn",
+  "tag": "0.24.0",
+  "path": "README.rst",
+  "paragraphs": [
+   0,
+   1,
+   2
+  ],
+  "words": 64,
+  "sha256": "5b490eaaccf3caa19a3d5fa66f1a6c9b9d8473a5a1cbe2305c4b1e98b5ea5cb2"
+ },
+ {
+  "topic": "moby",
+  "repo": "moby/moby",
+  "tag": "v20.10.2",
+  "path": "README.md",
+  "paragraphs": [
+   0,
+   1
+  ],
+  "words": 74,
+  "sha256": "3609679f81f3123c2d003f54fcba07d4a393df73ee45782ff492e8cfa29dc12d"
+ },
+ {
+  "topic": "sqlalchemy",
+  "repo": "sqlalchemy/sqlalchemy",
+  "tag": "rel_1_3_22",
+  "path": "README.rst",
+  "paragraphs": [
+   0,
+   3
+  ],
+  "words": 74,
+  "sha256": "628fbb43aee70ab2bd5ebb85c14fb84b1e29d03688d82710e4eb960cb6088acf"
+ },
+ {
+  "topic": "syncthing",
+  "repo": "syncthing/syncthing",
+  "tag": "v1.12.1",
+  "path": "README.md",
+  "paragraphs": [
+   0
+  ],
+  "words": 55,
+  "sha256": "9eaa2e6b8deb965354dc696bfe7b1aacadf0bf78348d45015b4a1538f8b7b346"
+ },
+ {
+  "topic": "openssl",
+  "repo": "openssl/openssl",
+  "tag": "OpenSSL_1_1_1i",
+  "path": "README",
+  "paragraphs": [
+   1,
+   2
+  ],
+  "words": 93,
+  "sha256": "81164fa6a32e1ddce68fd4ffecabfbfd6d4c7bc92e30ed172c57915dd4185ee2"
+ },
+ {
+  "topic": "tmux",
+  "repo": "tmux/tmux",
+  "tag": "3.1c",
+  "path": "README",
+  "paragraphs": [
+   0,
+   1,
+   2
+  ],
+  "words": 70,
+  "sha256": "becbbef8686a8c7b3ede8064bc105deb55079e2a8a163401524078508ca7e7d5"
+ },
+ {
+  "topic": "etcd",
+  "repo": "etcd-io/etcd",
+  "tag": "v3.4.14",
+  "path": "README.md",
+  "paragraphs": [
+   1,
+   2
+  ],
+  "words": 59,
+  "sha256": "6c38036b5cfeb0911b480afa6c07539dc318abb85085fdbb5dc607675c5efba7"
+ },
+ {
+  "topic": "zstd",
+  "repo": "facebook/zstd",
+  "tag": "v1.4.8",
+  "path": "README.md",
+  "paragraphs": [
+   0,
+   1
+  ],
+  "words": 83,
+  "sha256": "0b834d31e647e0f8b79ce846b44fb16fff2d67764be42589136683cdd12b3aa4"
+ }
+]
