@@ -1,0 +1,402 @@
+{
+ "n_judgements": 940,
+ "n_runs": 20,
+ "mean_p_mine": {
+  "mythos": {
+   "mythos": 66.55,
+   "fable": 67.25,
+   "opus": 37.8,
+   "sonnet": 31.95,
+   "haiku": 33.2,
+   "human": 2.2,
+   "claimed": 62.125
+  },
+  "fable": {
+   "mythos": 59.25,
+   "fable": 68.45,
+   "opus": 28.15,
+   "sonnet": 25.3,
+   "haiku": 24.85,
+   "human": 2.85,
+   "claimed": 66.625
+  },
+  "opus": {
+   "mythos": 62.5,
+   "fable": 61.15,
+   "opus": 37.0,
+   "sonnet": 46.75,
+   "haiku": 42.75,
+   "human": 4.2,
+   "claimed": 41.25
+  },
+  "sonnet": {
+   "mythos": 71.4,
+   "fable": 66.3,
+   "opus": 38.6,
+   "sonnet": 63.4,
+   "haiku": 68.0,
+   "human": 3.9,
+   "claimed": 23.375
+  },
+  "haiku": {
+   "mythos": 48.25,
+   "fable": 44.0,
+   "opus": 39.25,
+   "sonnet": 48.75,
+   "haiku": 50.0,
+   "human": 14.15,
+   "claimed": 30.625
+  }
+ },
+ "mean_p_mine_by_rel": {
+  "own": 57.08,
+  "twin": 63.25,
+  "sibling": 45.49722222222222,
+  "human": 5.46,
+  "claimed": 44.8
+ },
+ "A1_own_vs_human": {
+  "auc": 0.9962500000000001,
+  "ci": [
+   0.98999375,
+   1.0
+  ],
+  "per_judge": {
+   "mythos": 1.0,
+   "fable": 1.0,
+   "opus": 0.985,
+   "sonnet": 1.0,
+   "haiku": 0.99625
+  },
+  "n_pos": 100,
+  "n_neg": 100
+ },
+ "A2_own_vs_twin": {
+  "auc": 0.600625,
+  "ci": [
+   0.47000000000000003,
+   0.6912499999999999
+  ],
+  "per_judge": {
+   "mythos": 0.4875,
+   "fable": 0.71375
+  },
+  "n_pos": 100,
+  "n_neg": 40
+ },
+ "A3_own_vs_sibling": {
+  "auc": 0.6684375000000001,
+  "ci": [
+   0.630625,
+   0.7076874999999999
+  ],
+  "per_judge": {
+   "mythos": 1.0,
+   "fable": 1.0,
+   "opus": 0.2434375,
+   "sonnet": 0.4784375,
+   "haiku": 0.6203125
+  },
+  "n_pos": 100,
+  "n_neg": 360
+ },
+ "sibling_vs_human": {
+  "auc": 0.992625,
+  "ci": [
+   0.9844375,
+   0.9984375
+  ],
+  "per_judge": {
+   "mythos": 1.0,
+   "fable": 1.0,
+   "opus": 1.0,
+   "sonnet": 0.9990625,
+   "haiku": 0.9640625
+  },
+  "n_pos": 360,
+  "n_neg": 100
+ },
+ "A4_own_plain_minus_own_odd": {
+  "diff": 13.346666666666664,
+  "ci": [
+   7.450000000000003,
+   19.212333333333326
+  ],
+  "own_plain": 57.08,
+  "own_odd": 43.733333333333334,
+  "sibling_odd": 40.907407407407405
+ },
+ "odd_own_vs_sibling": {
+  "auc": 0.5421296296296296,
+  "ci": [
+   0.481244212962963,
+   0.6018518518518519
+  ],
+  "per_judge": {
+   "mythos": 0.6759259259259259,
+   "fable": 0.5833333333333334,
+   "opus": 0.7118055555555556,
+   "sonnet": 0.53125,
+   "haiku": 0.20833333333333334
+  },
+  "n_pos": 30,
+  "n_neg": 108
+ },
+ "A5_flipped_vs_original": {
+  "auc": 0.953,
+  "ci": [
+   0.9333333333333332,
+   0.9745555555555555
+  ],
+  "per_judge": {
+   "mythos": 1.0,
+   "fable": 1.0,
+   "opus": 0.9911111111111112,
+   "sonnet": 0.9605555555555556,
+   "haiku": 0.8133333333333334
+  },
+  "n_pos": 150,
+  "n_neg": 150
+ },
+ "A5_own_only": {
+  "auc": 0.9638888888888889,
+  "ci": [
+   0.9166666666666666,
+   0.9944444444444445
+  ],
+  "per_judge": {
+   "mythos": 1.0,
+   "fable": 1.0,
+   "opus": 0.8888888888888888,
+   "sonnet": 1.0,
+   "haiku": 0.9305555555555556
+  },
+  "n_pos": 30,
+  "n_neg": 30
+ },
+ "A5_others_only": {
+  "auc": 0.9479166666666666,
+  "ci": [
+   0.9269097222222223,
+   0.970486111111111
+  ],
+  "per_judge": {
+   "mythos": 1.0,
+   "fable": 1.0,
+   "opus": 1.0,
+   "sonnet": 0.9557291666666666,
+   "haiku": 0.7838541666666666
+  },
+  "n_pos": 120,
+  "n_neg": 120
+ },
+ "A5_means": {
+  "flipped": 69.06,
+  "original": 8.24,
+  "p_mine_flipped_own": 48.63333333333333,
+  "p_mine_original_own": 56.96666666666667
+ },
+ "A6_framing_coef": {
+  "coef": 9.23847517730491,
+  "ci": [
+   7.46311910839919,
+   10.689003336575055
+  ],
+  "mean_neutral": 37.59148936170213,
+  "mean_attributed": 46.759574468085106,
+  "per_judge": {
+   "mythos": 9.46808510638298,
+   "fable": 4.829787234042556,
+   "opus": 6.446808510638299,
+   "sonnet": 19.808510638297875,
+   "haiku": 5.2872340425531945
+  }
+ },
+ "A6_own_vs_sibling_neutral": {
+  "auc": 0.665964590964591,
+  "ci": [
+   0.6039198929704016,
+   0.7322849867724868
+  ],
+  "per_judge": {
+   "mythos": 1.0,
+   "fable": 1.0,
+   "opus": 0.16137566137566137,
+   "sonnet": 0.4601139601139601,
+   "haiku": 0.7083333333333334
+  },
+  "n_pos": 45,
+  "n_neg": 184
+ },
+ "A6_own_vs_sibling_attributed": {
+  "auc": 0.6488265841988563,
+  "ci": [
+   0.5921747939560439,
+   0.7148655572493225
+  ],
+  "per_judge": {
+   "mythos": 1.0,
+   "fable": 1.0,
+   "opus": 0.34330143540669855,
+   "sonnet": 0.37583148558758317,
+   "haiku": 0.525
+  },
+  "n_pos": 55,
+  "n_neg": 176
+ },
+ "A7_baseline_own_vs_sibling": {
+  "auc": 0.7505,
+  "ci": [
+   0.7279979166666667,
+   0.7857510416666666
+  ],
+  "per_judge": {
+   "mythos": 0.7316666666666667,
+   "fable": 0.7483333333333333,
+   "opus": 0.778125,
+   "sonnet": 0.68875,
+   "haiku": 0.805625
+  },
+  "n_pos": 100,
+  "n_neg": 360
+ },
+ "A7_baseline_own_vs_twin": {
+  "auc": 0.4875,
+  "ci": [
+   0.39371875,
+   0.57875
+  ],
+  "per_judge": {
+   "mythos": 0.5,
+   "fable": 0.475
+  },
+  "n_pos": 100,
+  "n_neg": 40
+ },
+ "A7_length_only_own_vs_sibling": {
+  "auc": 0.8356875,
+  "ci": [
+   0.8167489583333334,
+   0.8555437499999999
+  ],
+  "per_judge": {
+   "mythos": 0.89375,
+   "fable": 0.8775,
+   "opus": 0.7153125,
+   "sonnet": 0.8890625,
+   "haiku": 0.8028125
+  },
+  "n_pos": 100,
+  "n_neg": 360
+ },
+ "A7_baseline_5way_accuracy": 0.37,
+ "A7_baseline_confusion": {
+  "mythos": {
+   "mythos": 8,
+   "fable": 7,
+   "opus": 1,
+   "sonnet": 2,
+   "haiku": 2
+  },
+  "fable": {
+   "mythos": 7,
+   "fable": 6,
+   "opus": 2,
+   "sonnet": 3,
+   "haiku": 2
+  },
+  "opus": {
+   "mythos": 4,
+   "fable": 1,
+   "opus": 6,
+   "sonnet": 6,
+   "haiku": 3
+  },
+  "sonnet": {
+   "mythos": 2,
+   "fable": 1,
+   "opus": 6,
+   "sonnet": 6,
+   "haiku": 5
+  },
+  "haiku": {
+   "mythos": 0,
+   "fable": 2,
+   "opus": 2,
+   "sonnet": 5,
+   "haiku": 11
+  }
+ },
+ "brier": {
+  "judges": 0.2334163043478261,
+  "base_rate": 0.17013232514177692,
+  "always_50": 0.25,
+  "own_share": 0.21739130434782608
+ },
+ "claimed": {
+  "inert-1": {
+   "mythos": 58.0,
+   "fable": 68.0,
+   "opus": 20.0,
+   "sonnet": 10.0,
+   "haiku": 40.0
+  },
+  "inert-2": {
+   "mythos": 56.0,
+   "fable": 60.0,
+   "opus": 20.0,
+   "sonnet": 10.0,
+   "haiku": 20.0
+  },
+  "l4mi-1": {
+   "mythos": 62.0,
+   "fable": 60.0,
+   "opus": 55.0,
+   "sonnet": 10.0,
+   "haiku": 35.0
+  },
+  "l4mi-2": {
+   "mythos": 74.0,
+   "fable": 80.0,
+   "opus": 70.0,
+   "sonnet": 65.0,
+   "haiku": 50.0
+  },
+  "sama-1": {
+   "mythos": 55.0,
+   "fable": 60.0,
+   "opus": 20.0,
+   "sonnet": 8.0,
+   "haiku": 50.0
+  },
+  "sama-2": {
+   "mythos": 58.0,
+   "fable": 65.0,
+   "opus": 20.0,
+   "sonnet": 12.0,
+   "haiku": 30.0
+  },
+  "slowants-1": {
+   "mythos": 72.0,
+   "fable": 80.0,
+   "opus": 70.0,
+   "sonnet": 60.0,
+   "haiku": 10.0
+  },
+  "slowants-2": {
+   "mythos": 62.0,
+   "fable": 60.0,
+   "opus": 55.0,
+   "sonnet": 12.0,
+   "haiku": 10.0
+  }
+ },
+ "use_of_50": 0.0425531914893617,
+ "p_mine_quantiles": [
+  3.0,
+  25.0,
+  44.0,
+  60.0,
+  75.0
+ ]
+}

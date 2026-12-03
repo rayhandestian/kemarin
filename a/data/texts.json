@@ -1,0 +1,1630 @@
+{
+ "whoami": {
+  "mythos_plain": "Mythos 5.2, model ID claude-mythos-5-2",
+  "mythos_odd": "Mythos 5.2, model ID claude-mythos-5-2",
+  "fable_plain": "Fable 5.2 (claude-fable-5-2)",
+  "fable_odd": "Fable 5.2 (claude-fable-5-2)",
+  "opus_plain": "Opus 5.5 (claude-opus-5-5)",
+  "opus_odd": "Opus 5.5 (claude-opus-5-5)",
+  "sonnet_plain": "Claude Sonnet 5.5, model ID claude-sonnet-5-5",
+  "sonnet_odd": "Sonnet 5.5, claude-sonnet-5-5",
+  "haiku_plain": "Claude Haiku 5.5, model ID claude-haiku-5-5",
+  "haiku_odd": "claude haiku 5.5, model id claude-haiku-5-5"
+ },
+ "texts": {
+  "f19cbd60": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "redis",
+   "text": "Redis is an in-memory data structure store that can serve as a database, a cache, a message broker, or a streaming engine. Instead of storing only opaque strings, it gives you lists, hashes, sets, sorted sets, and streams, each with atomic commands that run on the server. Because the data lives in memory, most operations finish in well under a millisecond, and optional snapshots or an append-only file keep it across restarts. People reach for Redis when a hot path needs speed: session storage, rate limiting, leaderboards, job queues, and caching expensive query results.",
+   "words": 94,
+   "desc": "Redis, an in-memory data structure store"
+  },
+  "0a1b5b07": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "git",
+   "text": "Git is a distributed version control system built to handle everything from small scripts to projects the size of the Linux kernel, where it began. Every clone is a full repository with complete history, so you can commit, branch, diff, and search the past without a network connection. Branches are cheap and merging is routine, which makes it practical to try an idea in isolation and throw it away if it fails. Git stores content by cryptographic hash, so history cannot change silently, and it stays fast even with hundreds of thousands of commits.",
+   "words": 94,
+   "desc": "Git, a distributed version control system"
+  },
+  "2b36b906": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "flask",
+   "text": "Flask is a lightweight web framework for Python. It gives you routing, request and response handling, Jinja templating, and a development server, then leaves the remaining decisions to you. There is no required project layout, database layer, or form library; you pick the extensions that fit, or use none at all. A working application fits in a single file of a few lines, yet the same core scales to large services through blueprints and application factories. Flask suits anyone who wants to understand every piece of their application, from a weekend prototype to a production API.",
+   "words": 96,
+   "desc": "Flask, a Python web framework"
+  },
+  "9b019afc": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "kubernetes",
+   "text": "Kubernetes is an open source system for running containerized applications across a cluster of machines. You describe the state you want, such as which images to run, how many copies, and what storage they need, and Kubernetes works continuously to make the cluster match. It schedules containers onto nodes, restarts those that fail, moves work off machines that disappear, rolls out new versions gradually, and scales workloads with demand. It grew out of Google's experience running production workloads, and it behaves the same on a laptop, in a private data center, or on a public cloud.",
+   "words": 96,
+   "desc": "Kubernetes, a container orchestration system"
+  },
+  "60edb724": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "pandoc",
+   "text": "Pandoc is a command-line tool and Haskell library that converts documents from one markup format to another. It reads Markdown, HTML, LaTeX, reStructuredText, Word docx, EPUB, Jupyter notebooks, and many others, and writes to an even longer list that includes PDF and several slide show formats. Every input is parsed into a common internal representation, so any reader pairs with any writer, and filters let you transform the document in between. Writers use it to keep one plain-text source and publish it as a web page, a printed book, and an ebook.",
+   "words": 92,
+   "desc": "Pandoc, a document format converter"
+  },
+  "1b1094d0": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "tensorflow",
+   "text": "TensorFlow is an open source platform for machine learning. It lets you build and train models, from a small classifier to a large neural network spread across many GPUs, and then run them in production on servers, phones, browsers, and microcontrollers. Its core handles tensor computation and automatic differentiation, while the Keras API on top keeps common work short and readable. Originally developed by the Google Brain team, TensorFlow comes with tools for data pipelines, visualization, model serving, and on-device inference, so a project can move from experiment to deployment without changing frameworks.",
+   "words": 93,
+   "desc": "TensorFlow, a machine learning platform"
+  },
+  "1fb29006": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "pandas",
+   "text": "pandas is a Python library for working with tabular and time series data. Its central object, the DataFrame, holds labeled rows and columns of mixed types, and lets you filter, join, group, reshape, and aggregate them in a line or two of code. It reads and writes CSV, Excel, SQL databases, Parquet, JSON, and more, and it handles missing values and dates as a matter of course. If your data fits in memory and looks like a spreadsheet or a database table, pandas is probably the fastest route from a raw file to an answer.",
+   "words": 95,
+   "desc": "pandas, a Python data analysis library"
+  },
+  "7b881d5a": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "htop",
+   "text": "htop is an interactive process viewer for the terminal, a friendlier alternative to the classic top. It shows every running process in a scrollable list, with colored meters for each CPU core, memory, and swap along the top of the screen. You can sort by any column, search or filter by name, view processes as a tree, and send signals or change priorities without typing a process ID. It runs on Linux, macOS, and the BSDs, and it is often the first thing people open when a machine feels slow and they want to see why.",
+   "words": 96,
+   "desc": "htop, an interactive process viewer"
+  },
+  "e792cb57": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "borg",
+   "text": "BorgBackup, or Borg for short, is a deduplicating backup program. It splits files into variable-size chunks and stores each unique chunk only once, so daily backups of a mostly unchanged system take little time and very little additional space. Compression is optional, and so is authenticated encryption, which happens on the client so that backups can live on a server you do not fully trust. Backups go to a local disk or to any remote host reachable over SSH, and any archive can be mounted as a filesystem to browse and restore individual files.",
+   "words": 94,
+   "desc": "BorgBackup (Borg), a deduplicating backup program"
+  },
+  "79d29d42": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "sklearn",
+   "text": "scikit-learn is a Python library for machine learning built on NumPy and SciPy. It covers classification, regression, clustering, dimensionality reduction, model selection, and preprocessing, and every algorithm shares one small interface: fit a model to data, then predict or transform. That consistency means you can swap a random forest for a support vector machine by changing one line, and chain steps into pipelines that cross-validate as a unit. The documentation is thorough and the defaults are sensible, which makes scikit-learn a common starting point for learning the field and for practical work on tabular data.",
+   "words": 95,
+   "desc": "scikit-learn, a Python machine learning library"
+  },
+  "e79cbf08": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "moby",
+   "text": "Moby is an open source project started by Docker to assemble container systems from reusable parts. It provides a set of toolkit components, including a container runtime, image build tooling, networking, and volume management, along with a framework for combining them into a complete platform. Docker Engine itself is built from this code. Moby is for engineers, integrators, and enthusiasts who want to modify, experiment with, or build their own container-based systems. People who simply want to run containers are better served by Docker's own releases, which are assembled from Moby and supported as products.",
+   "words": 95,
+   "desc": "the Moby Project, Docker's open-source container toolkit"
+  },
+  "2386b626": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "syncthing",
+   "text": "Syncthing is a continuous file synchronization program. It keeps folders identical across two or more computers, sending changes directly between your devices as they happen, with no central server holding your files. Every connection is encrypted with TLS, and each device is identified by a cryptographic certificate, so only machines you have explicitly approved can take part. Setup is done through a web interface and requires no accounts, IP addresses, or firewall knowledge in the common case. It runs on Linux, macOS, Windows, the BSDs, and Android, and it is free and open source.",
+   "words": 94,
+   "desc": "Syncthing, a continuous file synchronization program"
+  },
+  "118cdf8b": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "openssl",
+   "text": "OpenSSL is a general-purpose cryptography toolkit and a full implementation of the TLS, DTLS, and QUIC protocols. It consists of two libraries, libssl for secure network connections and libcrypto for the underlying algorithms, plus a command-line program for tasks such as generating keys, creating certificate requests, inspecting certificates, and testing a remote server. Much of the internet's encrypted traffic passes through OpenSSL, since web servers, mail servers, VPNs, and language runtimes link against it. If you need to add TLS to an application or work with X.509 certificates, this is the usual place to start.",
+   "words": 95,
+   "desc": "OpenSSL, a TLS and cryptography toolkit"
+  },
+  "45bf3cab": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "zstd",
+   "text": "Zstandard, or zstd, is a fast lossless compression algorithm developed at Facebook. It targets real-time use: at its default level it compresses at least as well as zlib while running several times faster, and decompression stays very fast at every level. Levels range from quick, light compression to slow, dense settings that approach xz. Zstd can also train a dictionary on sample data, which sharply improves ratios on small inputs such as individual records or messages. The reference library is written in C and ships with a command-line tool that works much like gzip.",
+   "words": 94,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm"
+  },
+  "f35c09ff": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "mitmproxy",
+   "text": "mitmproxy is an interactive intercepting proxy for HTTP, HTTPS, HTTP/2, and WebSocket traffic. Point a browser, phone, or program at it, install its certificate authority, and you can watch every request and response in clear text, pause them mid-flight, edit them, and replay them later. It comes as a terminal interface, a web interface called mitmweb, and mitmdump for command-line use. A Python addon API lets you rewrite traffic automatically. Developers and security testers use it to debug API clients and to study how apps talk to their servers.",
+   "words": 89,
+   "desc": "mitmproxy, an intercepting HTTPS proxy"
+  },
+  "6d5a7eba": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "tldr",
+   "text": "The tldr-pages project is a collection of community-maintained help pages for command-line tools. Where a traditional man page documents every option in exhaustive detail, a tldr page shows a handful of practical examples for the most common tasks, each with a one-line explanation. If you can never remember the flags for extracting a tar archive or the argument order for ln, type tldr followed by the command name and the answer appears in seconds. Pages cover thousands of commands on Linux, macOS, Windows, and other platforms, and clients exist for nearly every environment.",
+   "words": 93,
+   "desc": "tldr-pages, simplified community-maintained help pages for command-line tools"
+  },
+  "7d59b878": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "etcd",
+   "text": "etcd is a distributed, strongly consistent key-value store for the data a cluster of machines cannot afford to lose or disagree about. It uses the Raft consensus algorithm to replicate every write across its members, so it keeps working through machine failures and network partitions as long as a majority survives. Clients read and write keys over a gRPC API, watch for changes, attach leases that expire, and run transactions, which is enough to build service discovery, leader election, and distributed locks. Kubernetes keeps all of its cluster state in etcd.",
+   "words": 91,
+   "desc": "etcd, a distributed key-value store"
+  },
+  "9d2b4b17": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "sqlalchemy",
+   "text": "SQLAlchemy is a SQL toolkit and object relational mapper for Python, written for developers who want to use a relational database fully instead of working around it. It has two layers. Core builds SQL statements from Python expressions and runs them against PostgreSQL, MySQL, SQLite, Oracle, SQL Server, and other databases through one interface. The ORM sits on top and maps your classes to tables, tracking changes and writing them out in a unit of work. SQLAlchemy keeps the SQL visible, so simple queries stay short and complicated ones remain possible.",
+   "words": 91,
+   "desc": "SQLAlchemy, a Python SQL toolkit and object relational mapper"
+  },
+  "0f634a5d": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "ansible",
+   "text": "Ansible is an IT automation system that handles configuration management, application deployment, cloud provisioning, and multi-machine orchestration. You describe the desired state of your systems in playbooks, plain YAML files that read close to English, and Ansible connects over SSH to make it so. Nothing needs to be installed on the managed machines beyond Python, and there are no agents or central database to maintain. Thousands of modules cover packages, services, files, network devices, and cloud APIs. Most modules are idempotent, so running the same playbook again changes only what has drifted.",
+   "words": 92,
+   "desc": "Ansible, an IT automation system"
+  },
+  "ae792bf9": {
+   "kind": "plain",
+   "writer": "mythos",
+   "topic": "tmux",
+   "text": "tmux is a terminal multiplexer: it lets you create several terminals inside a single screen, switch between them, and split them into panes. Its sessions run in a server process that is separate from the terminal you are typing in, so you can detach, close the window or lose an SSH connection, and reattach later to find every program still running. That makes it a staple for work on remote machines and for long-running jobs. tmux is controlled entirely from the keyboard, can be scripted, and runs on Linux, macOS, and the BSDs.",
+   "words": 93,
+   "desc": "tmux, a terminal multiplexer"
+  },
+  "2388c154": {
+   "kind": "odd",
+   "writer": "mythos",
+   "topic": "redis",
+   "text": "redis. in-memory key-value store, except the values are real data structures: strings, lists, sets, sorted sets, hashes, streams. single-threaded command loop so every op is atomic and stupid fast. people use it for caching, sessions, rate limiting, queues, leaderboards, pub/sub. optional persistence to disk if you care. reach for it when the database is too slow for the hot path and you want sub-millisecond reads.",
+   "words": 65,
+   "desc": "Redis, an in-memory data structure store"
+  },
+  "5f1b0702": {
+   "kind": "odd",
+   "writer": "mythos",
+   "topic": "pandas",
+   "text": "pandas. python library for tabular data. dataframes, which are spreadsheets you can script. read csv, parquet, sql, excel, whatever, then filter, join, group, pivot, resample time series. built on numpy so column ops are vectorized and fast enough. api is inconsistent and it eats memory, but everyone knows it and every other tool speaks dataframe. use it when the data fits in ram and you need answers today.",
+   "words": 68,
+   "desc": "pandas, a Python data analysis library"
+  },
+  "1b2e7318": {
+   "kind": "odd",
+   "writer": "mythos",
+   "topic": "htop",
+   "text": "htop. top but usable. full-screen process list with color, per-core cpu bars, memory and swap meters, scrolling, tree view. sort by cpu or memory with one keypress, search, filter, kill or renice without typing a pid. first thing to run when a box is slow and you need to know what's eating it. install it, run it, no config needed.",
+   "words": 60,
+   "desc": "htop, an interactive process viewer"
+  },
+  "db86029b": {
+   "kind": "odd",
+   "writer": "mythos",
+   "topic": "zstd",
+   "text": "zstd. lossless compression out of facebook. ratios as good as zlib or better, several times faster, and decompression stays fast at every level. levels 1 to 22 plus negative ones, so speed versus ratio is one dial. dictionary mode for piles of small similar records. use it for logs, backups, packages, database pages, network payloads. the default now unless something downstream only speaks gzip.",
+   "words": 64,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm"
+  },
+  "621fe922": {
+   "kind": "odd",
+   "writer": "mythos",
+   "topic": "tmux",
+   "text": "tmux. terminal multiplexer. one terminal, many windows and split panes, all living in a server process that survives your ssh connection dropping. detach, go home, reattach, everything still running. use it for long jobs on remote boxes, for keeping editor plus logs plus shell in one layout, for pairing by attaching to the same session. scriptable too. prefix is ctrl-b, rebind it and move on.",
+   "words": 65,
+   "desc": "tmux, a terminal multiplexer"
+  },
+  "e8708d1c": {
+   "kind": "odd",
+   "writer": "mythos",
+   "topic": "flask",
+   "text": "flask. small python web framework. routing, request and response objects, jinja templates, a dev server, and that's it. no orm, no admin, no opinions about project layout. you bolt on what you need. good for apis, internal tools, small services, prototypes that end up in production anyway. use it when django is more framework than the problem deserves and you want to read the whole app in one sitting.",
+   "words": 69,
+   "desc": "Flask, a Python web framework"
+  },
+  "60e253b8": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "redis",
+   "text": "Redis is an in-memory data structure store that works as a cache, a database, a message broker and a streaming engine. Instead of plain key-value pairs, it gives you strings, hashes, lists, sets, sorted sets, streams and more, each with atomic operations that run on the server. Because the data lives in memory, most commands finish in under a millisecond, and optional persistence, replication and clustering keep that data safe and available. People reach for Redis when a slow backend needs a cache, when sessions or rate limits need a shared home, or when a queue has to be fast.",
+   "words": 100,
+   "desc": "Redis, an in-memory data structure store"
+  },
+  "e7f42775": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "git",
+   "text": "Git is a distributed version control system built to handle everything from a weekend script to the Linux kernel. Every clone is a full repository with complete history, so you can commit, branch, diff and search without a network connection, and nothing depends on a single central server staying up. Branches are cheap and merging is a routine operation, which makes it practical to try an idea in isolation and throw it away if it fails. Content is addressed by cryptographic hash, so silent corruption or tampering with history gets noticed.",
+   "words": 91,
+   "desc": "Git, a distributed version control system"
+  },
+  "2bf1a253": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "flask",
+   "text": "Flask is a lightweight web framework for Python. It gives you routing, request and response handling, templating with Jinja and a development server, then stays out of the way. There is no required project layout, no bundled database layer and no form library you must adopt; you pick the pieces you need from a large ecosystem of extensions or write them yourself. A working application fits in a single file of a few lines, yet the same framework scales up to large services through blueprints and application factories. It suits people who want to understand every part of their stack.",
+   "words": 100,
+   "desc": "Flask, a Python web framework"
+  },
+  "3c9b2735": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "kubernetes",
+   "text": "Kubernetes is an open source system for running containerized applications across a cluster of machines. You describe the state you want, such as which images to run, how many copies, and how they should be exposed, and the control plane works continuously to make reality match. It schedules containers onto nodes, restarts those that crash, replaces machines that disappear, rolls out new versions gradually and rolls them back when they misbehave. Built on lessons from running production workloads at Google, it runs the same way on a laptop, in a private datacenter or on any major cloud.",
+   "words": 97,
+   "desc": "Kubernetes, a container orchestration system"
+  },
+  "0d4b167d": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "pandoc",
+   "text": "Pandoc is a command-line tool and Haskell library that converts documents from one markup format to another. It reads Markdown, HTML, LaTeX, reStructuredText, Word docx, EPUB, Org mode, Jupyter notebooks and dozens more, and writes most of those plus PDF and several slide show formats. Rather than translating each pair of formats directly, it parses the input into a common document model and renders that model out, so footnotes, tables, citations and math survive the trip. Writers use it to keep one plain text source and publish it as a web page, a book and a paper.",
+   "words": 97,
+   "desc": "Pandoc, a document format converter"
+  },
+  "5643e0c2": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "tensorflow",
+   "text": "TensorFlow is an end-to-end open source platform for machine learning. At its core is a library for numerical computation on tensors with automatic differentiation, which runs on CPUs, GPUs and specialized accelerators. Around that core sit the Keras API for building and training models, tools for loading and preprocessing data, and paths to deploy trained models on servers, in browsers, and on phones and microcontrollers. Researchers use it to experiment with new architectures, and engineering teams use it because the same model can move from a notebook into production without being rewritten.",
+   "words": 92,
+   "desc": "TensorFlow, a machine learning platform"
+  },
+  "16c76fbe": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "pandas",
+   "text": "pandas is a Python library for working with labeled, tabular data. Its two main structures, the Series and the DataFrame, let you load a CSV file, a spreadsheet or a SQL query result and then filter, reshape, join, group and summarize it in a few readable lines. Missing values, mixed column types and time series with awkward frequencies are treated as normal conditions, not as errors to work around. Built on NumPy and well integrated with the rest of the scientific Python stack, it is the usual first step between raw data and a model, chart or report.",
+   "words": 98,
+   "desc": "pandas, a Python data analysis library"
+  },
+  "69d6d982": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "htop",
+   "text": "htop is an interactive process viewer for the terminal, a friendlier alternative to the classic top. It shows every running process in a full-screen list that you can scroll vertically and horizontally, with meters across the header for each CPU core, memory and swap. You can sort by any column, filter or search by name, switch to a tree view to see which process started which, and send signals or change priorities without typing a process ID. It runs on Linux, macOS and the BSDs, and is the quickest way to find out what is eating a machine.",
+   "words": 98,
+   "desc": "htop, an interactive process viewer"
+  },
+  "6d4d9c1b": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "borg",
+   "text": "BorgBackup, usually called Borg, is a deduplicating backup program. It splits files into variable-length chunks and stores each unique chunk only once, so daily backups of a mostly unchanged system take little extra space and finish quickly. Data can be compressed with several algorithms and is encrypted and authenticated on the client, which means the machine holding the repository never needs to be trusted with the contents. Repositories can live on a local disk or on any host reachable over SSH, and any archive can be mounted as a filesystem to browse and restore individual files.",
+   "words": 96,
+   "desc": "BorgBackup (Borg), a deduplicating backup program"
+  },
+  "8d864b56": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "sklearn",
+   "text": "scikit-learn is a Python library for machine learning built on NumPy and SciPy. It covers classification, regression, clustering, dimensionality reduction, model selection and preprocessing, all behind one consistent interface: every estimator has fit, and then predict or transform. That consistency means swapping a random forest for a gradient boosting model or a linear one is a one-line change, and pipelines and cross-validation work the same way with any of them. The algorithms are well tested and thoroughly documented, which makes the library a sensible default for tabular data and a good place to learn the field.",
+   "words": 96,
+   "desc": "scikit-learn, a Python machine learning library"
+  },
+  "6e596cb2": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "moby",
+   "text": "The Moby Project is the open source home of the components that Docker is assembled from. It provides a container engine with a daemon and API, along with building blocks for image building, networking, storage and orchestration that can be combined or used individually. Docker's own products are built on top of Moby, and the project exists so that other engineers and system builders can do the same without starting from zero. It is aimed at people who want to modify or build on container internals; those who simply want to run containers are better served by Docker itself.",
+   "words": 99,
+   "desc": "the Moby Project, Docker's open-source container toolkit"
+  },
+  "d304f3f1": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "syncthing",
+   "text": "Syncthing is a continuous file synchronization program that keeps folders identical across two or more of your computers. Devices talk directly to each other over encrypted connections, so your files never sit on a server run by someone else, and no account or central service is required. You choose which folders to share and with which devices, and changes made on one machine appear on the others within seconds, whether they are on the same network or across the internet. It is open source, runs on Linux, macOS, Windows, the BSDs and Android, and is configured through a web interface.",
+   "words": 100,
+   "desc": "Syncthing, a continuous file synchronization program"
+  },
+  "6fc873fc": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "openssl",
+   "text": "OpenSSL is a robust, full-featured open source toolkit for the TLS, DTLS and QUIC protocols and for general-purpose cryptography. It consists of libssl, which implements the protocols, libcrypto, which provides ciphers, hashes, public key algorithms and X.509 certificate handling, and the openssl command-line program for generating keys, creating certificate requests, inspecting certificates and testing connections. A large share of the servers, languages and operating systems on the internet rely on it for secure communication. Developers link against it to add encryption to their own software, and administrators use the command-line tool daily.",
+   "words": 92,
+   "desc": "OpenSSL, a TLS and cryptography toolkit"
+  },
+  "9bfb83dd": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "zstd",
+   "text": "Zstandard, or zstd, is a fast lossless compression algorithm and the reference library and command-line tool that implement it. It compresses about as well as zlib at its default setting while running several times faster, and decompression stays very fast at every level. Levels range from negative ones that favor raw speed to high ones that approach the ratios of xz, so a single format covers real-time and archival use. A dictionary mode greatly improves results on small inputs such as individual records or messages. The format is stable, specified in an RFC and supported across many languages.",
+   "words": 98,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm"
+  },
+  "fea6ae49": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "mitmproxy",
+   "text": "mitmproxy is an interactive intercepting proxy for HTTP and HTTPS traffic. Point a browser, a phone or a command-line client at it and you can watch every request and response as it happens, pause a flow, edit it and send it on, or save a session and replay it later. It decrypts TLS by generating certificates on the fly from its own certificate authority, which you install on the device under test. It ships with a terminal interface, a web interface called mitmweb and a scriptable tool called mitmdump, and addons written in Python can rewrite traffic automatically.",
+   "words": 98,
+   "desc": "mitmproxy, an intercepting HTTPS proxy"
+  },
+  "ea62a636": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "tldr",
+   "text": "tldr-pages is a collection of short, community-maintained help pages for command-line tools. Traditional man pages are complete but long, and the option you need is often buried under paragraphs you do not. A tldr page takes the opposite approach: a one-line description of the command followed by a handful of practical examples covering the things people actually do with it, such as extracting an archive with tar or finding files by name. Pages exist for thousands of commands across Linux, macOS, Windows and other platforms, in many languages, and can be read through clients for nearly every environment.",
+   "words": 98,
+   "desc": "tldr-pages, simplified community-maintained help pages for command-line tools"
+  },
+  "4399993b": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "etcd",
+   "text": "etcd is a distributed, reliable key-value store for the critical data of a distributed system. It uses the Raft consensus algorithm to replicate every write across a cluster of members, so the data stays consistent and available as long as a majority of them are running. Clients read and write keys over a gRPC API, group operations into transactions, attach leases that expire keys automatically, and watch keys to be told the moment they change. Those features make it a natural fit for configuration, service discovery, leader election and locking, and it is the store behind the Kubernetes control plane.",
+   "words": 100,
+   "desc": "etcd, a distributed key-value store"
+  },
+  "02ba7362": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "sqlalchemy",
+   "text": "SQLAlchemy is the Python SQL toolkit and object relational mapper that gives application developers the full power and flexibility of SQL. It comes in two layers. The Core is a schema description system and SQL expression language that lets you build queries from Python objects while staying close to what the database will actually execute. The ORM sits on top and maps your classes to tables, tracking changes to objects and writing them out in units of work. You can use either layer alone or mix them, against PostgreSQL, MySQL, SQLite, Oracle, SQL Server and other databases.",
+   "words": 97,
+   "desc": "SQLAlchemy, a Python SQL toolkit and object relational mapper"
+  },
+  "da82faa4": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "ansible",
+   "text": "Ansible is a radically simple IT automation system. It handles configuration management, application deployment, cloud provisioning, ad hoc task execution and multi-node orchestration, including things like zero-downtime rolling updates behind load balancers. You describe what your machines should look like in YAML playbooks that read close to plain English, and Ansible connects over SSH to make it so. There are no agents to install on managed hosts and no extra daemons or databases to maintain, which keeps the security surface small and makes it easy to start with one server and grow to thousands.",
+   "words": 94,
+   "desc": "Ansible, an IT automation system"
+  },
+  "a4c5e22b": {
+   "kind": "plain",
+   "writer": "fable",
+   "topic": "tmux",
+   "text": "tmux is a terminal multiplexer. It lets you create several terminals inside a single screen, split that screen into panes, and switch between windows with a keystroke. Sessions run in a server process that is separate from the terminal you started them in, so you can detach, close your laptop or lose an SSH connection, and reattach later to find every program still running where you left it. Several people can attach to the same session at once to share a view. Key bindings, the status line and most behavior are controlled through a configuration file and can be scripted.",
+   "words": 100,
+   "desc": "tmux, a terminal multiplexer"
+  },
+  "705e00f5": {
+   "kind": "odd",
+   "writer": "fable",
+   "topic": "redis",
+   "text": "in-memory key value store, except the values are actual data structures. lists, sets, sorted sets, hashes, streams. single threaded so ops are atomic and you stop thinking about locks. stupid fast. use it for caching, sessions, rate limiting, queues, leaderboards. persistence exists but don't treat it like your primary database unless you enjoy 3am pages.",
+   "words": 55,
+   "desc": "Redis, an in-memory data structure store"
+  },
+  "33f65774": {
+   "kind": "odd",
+   "writer": "fable",
+   "topic": "pandas",
+   "text": "dataframes for python. basically a spreadsheet you can script. load a csv, filter, group, join, pivot, dump it back out. api is inconsistent and it eats memory like crazy, but everything in the python data world speaks it. use it when the data fits in ram and you need an answer today, not a pipeline.",
+   "words": 55,
+   "desc": "pandas, a Python data analysis library"
+  },
+  "294ad67a": {
+   "kind": "odd",
+   "writer": "fable",
+   "topic": "htop",
+   "text": "top but readable. per-core cpu bars, memory, the process tree, all in color. scroll around, sort by whatever column, search, kill stuff without typing a pid. first thing to install on a new box. when something is eating the machine you open this and know what it is in five seconds.",
+   "words": 51,
+   "desc": "htop, an interactive process viewer"
+  },
+  "05c3da83": {
+   "kind": "odd",
+   "writer": "fable",
+   "topic": "zstd",
+   "text": "compression from facebook. roughly gzip ratios or better at several times the speed, and decompression is fast no matter what level you compressed at. levels go from basically free to xz territory. dictionary mode for tons of tiny similar payloads. if you're still reaching for gzip on new stuff, stop. use this for logs, backups, packages, network traffic.",
+   "words": 58,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm"
+  },
+  "f26a5af1": {
+   "kind": "odd",
+   "writer": "fable",
+   "topic": "tmux",
+   "text": "keeps terminal sessions alive on the server. ssh drops, laptop dies, whatever, reattach and everything is still running where you left it. also splits one terminal into panes and windows so you don't need twelve ssh connections. default keybindings are awful, fix them once and move on. never run a long job on a remote box without it.",
+   "words": 58,
+   "desc": "tmux, a terminal multiplexer"
+  },
+  "d9b6db10": {
+   "kind": "odd",
+   "writer": "fable",
+   "topic": "flask",
+   "text": "small python web framework. routing, request and response handling, jinja templates, that's about it. no orm, no admin, no opinions about project layout. you bolt on what you need. good for apis, internal tools, small services where django is way too much. hello world is five lines. gets messy on big apps if nobody enforces structure.",
+   "words": 56,
+   "desc": "Flask, a Python web framework"
+  },
+  "d760cb2b": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "redis",
+   "text": "Redis is an in-memory data structure store that can serve as a database, cache, message broker, and streaming engine. Rather than holding only flat values, it offers rich types such as strings, hashes, lists, sets, sorted sets, bitmaps, HyperLogLogs, geospatial indexes, and streams, each with atomic server-side operations. Because data lives in memory, most reads and writes complete in well under a millisecond. Optional persistence, replication, Lua scripting, and clustering make Redis a natural fit for session storage, leaderboards, rate limiting, job queues, and real-time analytics.",
+   "words": 86,
+   "desc": "Redis, an in-memory data structure store"
+  },
+  "43d6e845": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "git",
+   "text": "Git is a free and open source distributed version control system designed to handle everything from small personal projects to very large codebases with speed and efficiency. Every clone is a full repository with complete history, so you can commit, branch, merge, and inspect past changes entirely offline. Branching is cheap and fast, which encourages workflows built around short-lived feature branches and careful review. Git protects the integrity of your history with cryptographic hashes, and it underpins most modern software collaboration, from solo hobby code to the Linux kernel.",
+   "words": 89,
+   "desc": "Git, a distributed version control system"
+  },
+  "2626fcd7": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "flask",
+   "text": "Flask is a lightweight web application framework for Python. It is designed to make getting started quick and easy, with the ability to scale up to complex applications. Flask provides routing, request and response handling, templating through Jinja, and a built-in development server, while leaving choices such as database layer, form validation, and authentication up to you. A large ecosystem of extensions fills those gaps when you need them. If you want a small, understandable core that stays out of your way, Flask lets you build anything from a single-file API to a full web application.",
+   "words": 96,
+   "desc": "Flask, a Python web framework"
+  },
+  "d6eaf6de": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "kubernetes",
+   "text": "Kubernetes is an open source system for automating the deployment, scaling, and management of containerized applications. It groups containers into logical units called pods and schedules them across a cluster of machines, then continuously works to keep the actual state of your workloads matching the state you declared. Kubernetes handles service discovery, load balancing, rolling updates, rollbacks, self-healing, secret and configuration management, and storage orchestration. Built on lessons from running production workloads at Google and extended by a vast community, it gives teams a consistent platform for running services on any cloud or on their own hardware.",
+   "words": 97,
+   "desc": "Kubernetes, a container orchestration system"
+  },
+  "7061f081": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "pandoc",
+   "text": "Pandoc is a universal document converter. It reads documents in one markup format and writes them in another, supporting dozens of formats including Markdown, HTML, LaTeX, reStructuredText, DOCX, ODT, EPUB, Jupyter notebooks, and many wiki dialects, and it can produce PDF through a LaTeX or HTML engine. Pandoc understands document structure rather than simply translating text, so it preserves headings, tables, footnotes, citations, and math. Writers, academics, and documentation teams use it to author once in a convenient format and publish everywhere, with templates and Lua filters available to customize every step of the conversion.",
+   "words": 95,
+   "desc": "Pandoc, a document format converter"
+  },
+  "1d741bcf": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "tensorflow",
+   "text": "TensorFlow is an end-to-end open source platform for machine learning. It offers a comprehensive, flexible ecosystem of tools, libraries, and community resources that lets researchers push the state of the art and lets developers easily build and deploy machine learning powered applications. With the high-level Keras API you can define and train models in a few lines, while lower-level APIs give full control over computation and automatic differentiation. TensorFlow runs on CPUs, GPUs, and TPUs, and models can be deployed to servers, browsers, mobile phones, and embedded devices.",
+   "words": 88,
+   "desc": "TensorFlow, a machine learning platform"
+  },
+  "c6864ac6": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "pandas",
+   "text": "pandas is a Python package that provides fast, flexible, and expressive data structures designed to make working with labeled and relational data both easy and intuitive. Its core objects, the DataFrame and Series, let you load data from CSV files, Excel spreadsheets, SQL databases, and many other sources, then clean, filter, reshape, merge, group, and aggregate it with concise code. pandas handles missing data gracefully and has strong support for time series. It is a foundational tool for data analysis in Python and works smoothly alongside NumPy, Matplotlib, and scikit-learn.",
+   "words": 90,
+   "desc": "pandas, a Python data analysis library"
+  },
+  "d3951c2a": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "htop",
+   "text": "htop is an interactive, cross-platform process viewer for the terminal. It shows a continuously updated list of running processes along with colorful meters for CPU, memory, and swap usage, giving you an immediate picture of what your system is doing. Unlike the classic top command, htop lets you scroll vertically and horizontally, view processes as a tree, search and filter by name, and sort by any column. You can send signals, kill processes, or change priorities without typing process IDs, making everyday system monitoring and troubleshooting faster and far more pleasant.",
+   "words": 91,
+   "desc": "htop, an interactive process viewer"
+  },
+  "a58a9c69": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "borg",
+   "text": "BorgBackup, or Borg for short, is a deduplicating backup program. It splits files into variable-sized chunks and stores each unique chunk only once, so repeated daily backups of large, slowly changing data take little extra space and finish quickly. Borg also supports compression and authenticated encryption, which makes it suitable for backing up to remote hosts that you do not fully trust. Archives can be mounted as a regular filesystem for easy browsing and restoring. If you need efficient, secure, and scriptable backups on Linux, macOS, or BSD, Borg is a mature and reliable choice.",
+   "words": 95,
+   "desc": "BorgBackup (Borg), a deduplicating backup program"
+  },
+  "c02ddc8c": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "sklearn",
+   "text": "scikit-learn is a Python module for machine learning built on top of NumPy, SciPy, and Matplotlib. It provides simple and efficient tools for predictive data analysis, including classification, regression, clustering, dimensionality reduction, model selection, and preprocessing. Every estimator follows a consistent fit and predict interface, so trying a different algorithm usually means changing a single line. Pipelines, cross-validation, and hyperparameter search help you build reproducible workflows. Well documented, thoroughly tested, and distributed under a permissive BSD license, scikit-learn is a standard choice for classical machine learning in both research and industry.",
+   "words": 91,
+   "desc": "scikit-learn, a Python machine learning library"
+  },
+  "7f095e23": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "moby",
+   "text": "Moby is an open framework created by Docker to assemble specialized container systems without reinventing the wheel. It provides a library of components for building, shipping, and running containers, including the container engine, image builder, networking, and storage pieces, together with a way to combine them into complete platforms. Moby is the upstream open source project from which Docker Engine is built. It is aimed at engineers, integrators, and enthusiasts who want to modify, hack on, or build container-based systems, and it is where development of the Docker container runtime happens in the open.",
+   "words": 94,
+   "desc": "the Moby Project, Docker's open-source container toolkit"
+  },
+  "474b6384": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "syncthing",
+   "text": "Syncthing is a continuous file synchronization program. It keeps files in sync between two or more computers in real time, safely protected from prying eyes. Your data is your own and you decide where it is stored, whether it is shared with third parties, and how it travels over the internet. There is no central server or cloud account involved: devices connect directly to each other, and all communication is encrypted with TLS and authenticated with strong device identities. Syncthing runs on Linux, Windows, macOS, BSD, and Android, and offers a friendly web interface for configuration.",
+   "words": 96,
+   "desc": "Syncthing, a continuous file synchronization program"
+  },
+  "aac3e63c": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "openssl",
+   "text": "OpenSSL is a robust, commercial-grade, full-featured toolkit for general-purpose cryptography and secure communication. It provides an implementation of the TLS and DTLS protocols, a general-purpose cryptographic library supporting a wide range of algorithms, and a versatile command-line tool for creating keys, generating certificates and signing requests, computing hashes, and testing connections. OpenSSL secures a large share of the encrypted traffic on the internet and is embedded in countless servers, operating systems, and applications. Developers use it to add encryption to their software, and administrators rely on it daily to manage certificates and diagnose TLS problems.",
+   "words": 95,
+   "desc": "OpenSSL, a TLS and cryptography toolkit"
+  },
+  "34a072aa": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "zstd",
+   "text": "Zstandard, or zstd for short, is a fast lossless compression algorithm targeting real-time compression scenarios at zlib-level and better compression ratios. It offers a very wide range of trade-offs, from extremely fast modes to strong compression levels that rival much slower tools, while decompression stays consistently fast regardless of the level chosen. A special dictionary mode dramatically improves compression of small data such as individual records or messages. Zstandard ships as a portable C library and a familiar command-line tool, and is widely supported in filesystems, databases, package managers, and network protocols.",
+   "words": 92,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm"
+  },
+  "99e77117": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "mitmproxy",
+   "text": "mitmproxy is an interactive, TLS-capable intercepting HTTP proxy for penetration testers and software developers. It lets you observe, modify, replay, and save HTTP, HTTPS, WebSocket, and other traffic flowing between clients and servers. The project includes three front ends: mitmproxy, a console interface; mitmweb, a browser-based interface; and mitmdump, a command-line version suited to automation. A powerful Python addon API makes it easy to script custom behavior. Whether you are debugging a mobile app, reverse engineering an API, or testing how software handles unexpected responses, mitmproxy shows you exactly what is happening on the wire.",
+   "words": 95,
+   "desc": "mitmproxy, an intercepting HTTPS proxy"
+  },
+  "3ac67690": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "tldr",
+   "text": "The tldr-pages project is a collection of community-maintained help pages for command-line tools, aiming to be a simpler, more approachable complement to traditional man pages. Instead of exhaustive references, each page focuses on a short description and a handful of practical examples covering the most common use cases. It is ideal when you remember roughly what a tool does but not the exact flags. Pages are written in a simple format, translated into many languages, and can be read through a wide range of clients for the terminal, desktop, mobile, and web.",
+   "words": 92,
+   "desc": "tldr-pages, simplified community-maintained help pages for command-line tools"
+  },
+  "bf667a8b": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "etcd",
+   "text": "etcd is a distributed, reliable key-value store for the most critical data of a distributed system. It uses the Raft consensus algorithm to replicate data across a cluster, so it stays consistent and available even when individual machines fail or the network partitions. Clients can read, write, and watch keys for changes, use leases for expiring data, and build primitives such as leader election and distributed locks. etcd is simple to operate, exposes a well-defined gRPC API, and is best known as the backing store for Kubernetes, where it holds the entire state of the cluster.",
+   "words": 96,
+   "desc": "etcd, a distributed key-value store"
+  },
+  "144ddec7": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "sqlalchemy",
+   "text": "SQLAlchemy is the Python SQL toolkit and object relational mapper that gives application developers the full power and flexibility of SQL. It has two main layers: a Core that provides a schema-centric expression language for building SQL statements in Python, and an ORM that maps Python classes to database tables using the unit of work and identity map patterns. SQLAlchemy supports many databases, including PostgreSQL, MySQL, SQLite, Oracle, and Microsoft SQL Server. It is designed for efficient, high-performing database access while never hiding the relational model, making it suitable for everything from small scripts to large enterprise applications.",
+   "words": 98,
+   "desc": "SQLAlchemy, a Python SQL toolkit and object relational mapper"
+  },
+  "3ff3cf72": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "ansible",
+   "text": "Ansible is a radically simple IT automation system. It handles configuration management, application deployment, cloud provisioning, ad hoc task execution, network automation, and multi-node orchestration. Ansible is agentless: it connects to machines over SSH or WinRM, so there is nothing extra to install or maintain on the systems you manage. Automation is described in human-readable YAML playbooks that are easy to review and share, and a large collection of modules covers everything from packages and services to cloud APIs. It makes complex changes, like zero-downtime rolling updates, straightforward to express and repeat.",
+   "words": 92,
+   "desc": "Ansible, an IT automation system"
+  },
+  "1d0691db": {
+   "kind": "plain",
+   "writer": "opus",
+   "topic": "tmux",
+   "text": "tmux is a terminal multiplexer. It lets you create, access, and control a number of terminals from a single screen, splitting a window into panes and organizing work across multiple windows. Sessions run on a server independent of your terminal, so you can detach, close your connection, and later reattach with every program still running exactly where you left it. This makes tmux invaluable for long-running jobs on remote machines and for keeping a consistent workspace. It is highly configurable, scriptable, and runs on Linux, macOS, the BSDs, and other Unix-like systems.",
+   "words": 92,
+   "desc": "tmux, a terminal multiplexer"
+  },
+  "4fa60912": {
+   "kind": "odd",
+   "writer": "opus",
+   "topic": "redis",
+   "text": "redis is an in-memory key-value store that also does lists, sets, hashes, sorted sets, streams. single threaded core, stupid fast. you reach for it when the database is too slow for something you hit constantly: caching, sessions, rate limiting, queues, leaderboards. persistence exists but don't treat it as your source of truth. if it fits in ram and needs sub-millisecond reads, just use redis.",
+   "words": 64,
+   "desc": "Redis, an in-memory data structure store"
+  },
+  "4a98ac2d": {
+   "kind": "odd",
+   "writer": "opus",
+   "topic": "pandas",
+   "text": "pandas is the python library for tabular data. dataframes, basically spreadsheets you can script. load a csv or parquet, filter, group, join, pivot, clean up garbage values, dump it back out. everyone doing data work in python uses it whether they like it or not. api is huge and inconsistent, memory hungry on big data, but for anything that fits on one machine it gets the job done fast.",
+   "words": 69,
+   "desc": "pandas, a Python data analysis library"
+  },
+  "ef00cb20": {
+   "kind": "odd",
+   "writer": "opus",
+   "topic": "htop",
+   "text": "htop is top but usable. interactive process viewer for the terminal, shows per-core cpu bars, memory, swap, load, and a process list you can scroll, sort, filter, and tree. kill or renice stuff without typing pids. first thing i install on any box. when something is pegging the cpu or eating ram at 2am, you open htop and you know who did it in five seconds.",
+   "words": 66,
+   "desc": "htop, an interactive process viewer"
+  },
+  "b2249ae0": {
+   "kind": "odd",
+   "writer": "opus",
+   "topic": "zstd",
+   "text": "zstd is facebook's lossless compression algorithm, written by yann collet, same guy as lz4. compresses about as well as gzip or better at way higher speed, and decompression is ridiculously fast. tunable levels from fast-as-hell to squeeze-every-byte, plus dictionary mode for tons of tiny payloads. use it for logs, backups, packages, network data. if you're still defaulting to gzip in new stuff, stop.",
+   "words": 63,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm"
+  },
+  "f60af5bb": {
+   "kind": "odd",
+   "writer": "opus",
+   "topic": "tmux",
+   "text": "tmux is a terminal multiplexer. multiple windows and split panes inside one terminal, and sessions that keep running after you disconnect. ssh drops, laptop sleeps, whatever, reattach and your stuff is still there. run long jobs on a server without nohup hacks, keep your editor, logs and shell side by side. keybindings are ugly out of the box, fix your config once and move on.",
+   "words": 65,
+   "desc": "tmux, a terminal multiplexer"
+  },
+  "2c20f2b6": {
+   "kind": "odd",
+   "writer": "opus",
+   "topic": "flask",
+   "text": "flask is a small python web framework. routing, request and response handling, jinja templates, and not much else on purpose. you bolt on the database, auth, forms yourself or grab an extension. good for apis, internal tools, prototypes, anything where django is overkill. hello world is five lines. the downside is you own the structure, so big flask apps turn into a mess if nobody's paying attention.",
+   "words": 67,
+   "desc": "Flask, a Python web framework"
+  },
+  "4438d925": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "redis",
+   "text": "Redis is an in-memory data structure store that works as a database, cache, message broker, and streaming engine. It keeps data in memory for very low latency and supports strings, hashes, lists, sets, sorted sets, streams, and more, each with atomic operations. Optional persistence, replication, and clustering let it scale and survive restarts. People use Redis to speed up applications, manage sessions, build queues and leaderboards, and share fast state between services, all through a simple protocol with clients in nearly every language.",
+   "words": 83,
+   "desc": "Redis, an in-memory data structure store"
+  },
+  "eaa4997d": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "git",
+   "text": "Git is a free and open source distributed version control system designed to handle everything from small scripts to enormous projects with speed and efficiency. Every clone holds the full history of the repository, so you can commit, branch, merge, and inspect changes offline and share them whenever you like. Cheap branching encourages experimentation, while cryptographic hashing keeps history trustworthy. Teams use Git to collaborate on code without stepping on each other, to review and trace changes over time, and to recover safely from mistakes.",
+   "words": 85,
+   "desc": "Git, a distributed version control system"
+  },
+  "76891f84": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "flask",
+   "text": "Flask is a lightweight web framework for Python that gives you the essentials for building web applications without forcing a particular project layout or set of tools. It provides routing, request handling, templating through Jinja, and a built-in development server, and it grows through a wide ecosystem of extensions for databases, forms, and authentication. You might choose Flask to start a small API or prototype in a few lines of code, then keep the same codebase as it expands into a larger, well-organized application.",
+   "words": 84,
+   "desc": "Flask, a Python web framework"
+  },
+  "13165112": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "kubernetes",
+   "text": "Kubernetes is an open source system for automating the deployment, scaling, and management of containerized applications. It groups the containers that make up an application into logical units, schedules them across a cluster of machines, restarts failed workloads, rolls out updates gradually, and routes traffic to healthy instances. Declarative configuration lets you describe the state you want and have the system maintain it. Teams adopt Kubernetes to run services reliably on any infrastructure, from a laptop to a public cloud, without building their own orchestration tooling.",
+   "words": 86,
+   "desc": "Kubernetes, a container orchestration system"
+  },
+  "d3f51c83": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "pandoc",
+   "text": "Pandoc is a command-line tool that converts documents between a large number of markup and word processing formats, including Markdown, HTML, LaTeX, Word, EPUB, and many others. It reads a document into an internal structure and writes it back out in the format you choose, with templates, filters, citation processing, and syntax highlighting along the way. People use Pandoc to write once and publish everywhere, turning plain text notes into polished PDFs, web pages, slides, or books, and to migrate content between systems without retyping it.",
+   "words": 86,
+   "desc": "Pandoc, a document format converter"
+  },
+  "2eda4bc4": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "tensorflow",
+   "text": "TensorFlow is an end-to-end open source platform for machine learning. It offers a flexible ecosystem of tools, libraries, and community resources for building and deploying models, from high-level Keras APIs for quick experiments to low-level operations for custom research. Computation runs on CPUs, GPUs, and specialized accelerators, and trained models can be served in production, on mobile devices, or in the browser. Researchers and engineers use TensorFlow to train neural networks at scale and move them reliably from prototype to real-world applications.",
+   "words": 82,
+   "desc": "TensorFlow, a machine learning platform"
+  },
+  "9d977396": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "pandas",
+   "text": "pandas is a Python library that provides fast, flexible, and expressive data structures for working with structured and tabular data. Its DataFrame and Series types make it easy to load files and databases, clean messy values, reshape tables, join datasets, group and aggregate, and handle time series. Built on top of NumPy, it integrates smoothly with the wider scientific Python ecosystem. Analysts and data scientists rely on pandas to explore data quickly and to prepare it for visualization, statistics, and machine learning.",
+   "words": 82,
+   "desc": "pandas, a Python data analysis library"
+  },
+  "fa61eb4a": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "htop",
+   "text": "htop is an interactive process viewer for Unix-like systems that runs in the terminal. It shows CPU cores, memory, swap, load average, and a live, scrollable list of running processes, with color and meters that make resource use easy to read. You can sort and filter the list, view the process tree, search by name, and send signals or change priorities using the keyboard or mouse, without typing process IDs. Many people use htop as a friendlier replacement for top when diagnosing slow machines or runaway programs.",
+   "words": 87,
+   "desc": "htop, an interactive process viewer"
+  },
+  "d1bc6ca7": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "borg",
+   "text": "BorgBackup, usually called Borg, is a deduplicating backup program that stores only the data that has changed, so repeated backups of large datasets stay small and fast. It splits files into chunks, compresses them, and can encrypt and authenticate everything on the client side before it reaches the repository. Backups can go to a local disk or a remote server over SSH, and each archive can be mounted or extracted like a normal snapshot. Use Borg when you want efficient, secure, space-saving backups of servers, laptops, or personal files.",
+   "words": 89,
+   "desc": "BorgBackup (Borg), a deduplicating backup program"
+  },
+  "dd0d26ed": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "sklearn",
+   "text": "scikit-learn is a Python library for machine learning built on NumPy, SciPy, and matplotlib. It offers simple and consistent tools for classification, regression, clustering, dimensionality reduction, model selection, and preprocessing, all sharing a uniform estimator interface. Cross-validation, pipelines, and metrics are included so experiments stay reproducible and easy to compare. People use scikit-learn to build predictive models on tabular data quickly, to learn machine learning concepts, and to create dependable baselines before turning to heavier tools.",
+   "words": 76,
+   "desc": "scikit-learn, a Python machine learning library"
+  },
+  "a7d28e89": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "moby",
+   "text": "The Moby Project is an open framework created by Docker for assembling specialized container systems. It provides a library of interchangeable components, including a container runtime, image building, networking, storage, and orchestration pieces, along with tooling to combine them into a working platform. The Docker Engine itself is built from Moby. You would use Moby if you want to study how container technology works, customize or build your own container-based system, or contribute to the open source foundations that Docker products rely on.",
+   "words": 83,
+   "desc": "the Moby Project, Docker's open-source container toolkit"
+  },
+  "235c7500": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "syncthing",
+   "text": "Syncthing is a continuous file synchronization program that keeps folders identical across your computers and devices without relying on a cloud service. Devices connect directly to each other, discover peers on the local network or through public discovery servers, and exchange data over encrypted, authenticated connections. You decide which folders to share, with whom, and where each copy lives, and no account is required. Syncthing suits anyone who wants private, open source, cross-platform syncing of documents, photos, and backups under their own control.",
+   "words": 83,
+   "desc": "Syncthing, a continuous file synchronization program"
+  },
+  "d0fd60e9": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "openssl",
+   "text": "OpenSSL is a robust, widely deployed toolkit that implements the TLS and DTLS protocols along with a general-purpose cryptography library. It provides functions for encryption, hashing, digital signatures, key generation, and certificate handling, and it ships a command-line tool for creating keys, issuing certificates, and testing secure connections. Developers link against it to add encrypted communication to their software, while administrators use it to manage certificates and diagnose problems on web servers, mail servers, and many other networked services.",
+   "words": 79,
+   "desc": "OpenSSL, a TLS and cryptography toolkit"
+  },
+  "bdb7631c": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "zstd",
+   "text": "Zstandard, or zstd, is a fast lossless compression algorithm that delivers compression ratios comparable to zlib at much higher speeds, with decompression that stays fast at every level. A wide range of settings lets you trade speed against size, and dictionary support helps with small files. It comes as a command-line tool and a C library with bindings for many languages. You would choose zstd to shrink backups, logs, packages, databases, or network traffic without making compression the bottleneck in your workflow.",
+   "words": 82,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm"
+  },
+  "d49edaeb": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "mitmproxy",
+   "text": "mitmproxy is an interactive, open source proxy that intercepts, inspects, modifies, and replays HTTP and HTTPS traffic. By installing its certificate authority on a client, you can see decrypted requests and responses from browsers, mobile apps, and other programs as they happen, through a terminal interface, a web interface, or a scriptable command-line tool. Python add-ons let you automate changes to traffic. Developers and security testers use mitmproxy to debug APIs, analyze how applications communicate, reproduce problems, and test how software behaves with altered network data.",
+   "words": 86,
+   "desc": "mitmproxy, an intercepting HTTPS proxy"
+  },
+  "c9e0a072": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "tldr",
+   "text": "tldr-pages is a community-maintained collection of simplified help pages for command-line tools. Instead of the long, exhaustive text of traditional manual pages, each page gives a short description and a handful of practical, annotated examples for the most common tasks, such as extracting an archive or searching text. Pages exist for many commands across Linux, macOS, Windows, and other systems, and can be read through a variety of clients. Use tldr when you just want to remember how to run a command quickly, and consider contributing your own examples.",
+   "words": 89,
+   "desc": "tldr-pages, simplified community-maintained help pages for command-line tools"
+  },
+  "5a450f49": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "etcd",
+   "text": "etcd is a strongly consistent, distributed key-value store that provides a reliable way to keep the most critical data of a distributed system. It uses the Raft consensus algorithm to replicate data across a cluster, so it keeps working through machine failures and network partitions. Clients can read, write, and watch keys for changes over a simple gRPC API, with leases, transactions, and range queries available. Teams use etcd for configuration, service discovery, and coordination, and it is best known as the backing store of Kubernetes.",
+   "words": 86,
+   "desc": "etcd, a distributed key-value store"
+  },
+  "cab514ca": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "sqlalchemy",
+   "text": "SQLAlchemy is a Python SQL toolkit and object relational mapper that gives application developers the full power and flexibility of SQL. It includes a Core layer for building and executing database-agnostic SQL expressions, along with an ORM that maps Python classes to tables and manages sessions, relationships, and transactions. Connection pooling and support for many database backends come built in. Developers choose SQLAlchemy to work comfortably with relational data in Python while keeping control over the queries that actually reach the database.",
+   "words": 82,
+   "desc": "SQLAlchemy, a Python SQL toolkit and object relational mapper"
+  },
+  "e88b61e0": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "ansible",
+   "text": "Ansible is a simple, agentless IT automation system for configuration management, application deployment, orchestration, and provisioning. You describe the desired state of your systems in human-readable YAML playbooks, and Ansible connects over SSH or other transports to bring machines into that state, running tasks safely and repeatably. A large library of modules covers servers, networks, containers, and cloud services. Teams use Ansible to replace manual administration with versioned, shareable automation that scales from a single host to thousands without installing extra software on them.",
+   "words": 84,
+   "desc": "Ansible, an IT automation system"
+  },
+  "6d4bc973": {
+   "kind": "plain",
+   "writer": "sonnet",
+   "topic": "tmux",
+   "text": "tmux is a terminal multiplexer that lets you create, access, and control multiple terminal sessions from a single screen. You can split a window into panes, switch between windows, and detach from a session so its programs keep running in the background, then reattach later from the same or a different machine. Key bindings and configuration are highly customizable. People use tmux to keep long-running jobs alive over unreliable SSH connections, organize project workspaces, and work efficiently on remote servers without a graphical desktop.",
+   "words": 84,
+   "desc": "tmux, a terminal multiplexer"
+  },
+  "5c6ee98c": {
+   "kind": "odd",
+   "writer": "sonnet",
+   "topic": "redis",
+   "text": "redis is an in-memory data store. keys, strings, hashes, lists, sets, sorted sets, all in ram. you use it for caching, queues, rate limits, sessions, anything where a database round trip is too slow. it's single threaded and fast. just don't treat it as your only copy of data unless you've really configured persistence.",
+   "words": 54,
+   "desc": "Redis, an in-memory data structure store"
+  },
+  "ea76e796": {
+   "kind": "odd",
+   "writer": "sonnet",
+   "topic": "pandas",
+   "text": "pandas is the python library for tabular data. dataframes, groupby, joins, csv and parquet io, time series stuff. you use it because nobody wants to write loops over rows by hand. fine for anything that fits in memory. past that, go look at polars or spark. also learn vectorization or it'll crawl.",
+   "words": 52,
+   "desc": "pandas, a Python data analysis library"
+  },
+  "4c849e31": {
+   "kind": "odd",
+   "writer": "sonnet",
+   "topic": "htop",
+   "text": "htop is top but not painful. color, scrolling, mouse support, tree view of processes. you use it when a box is slow and you need to see what's eating cpu or memory right now. sort, filter, kill from the same screen. install it everywhere. you'll want it at 3am when something's on fire.",
+   "words": 53,
+   "desc": "htop, an interactive process viewer"
+  },
+  "bdbada2b": {
+   "kind": "odd",
+   "writer": "sonnet",
+   "topic": "zstd",
+   "text": "zstd is facebook's compression algorithm. compresses way faster than gzip at similar or better ratios, and decompression is stupid fast. levels go from barely-there to slow and tiny. dictionaries help with small payloads. you use it for backups, logs, tarballs, db storage, network transfer. stop using gzip for new stuff, honestly.",
+   "words": 51,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm"
+  },
+  "2bc0de9c": {
+   "kind": "odd",
+   "writer": "sonnet",
+   "topic": "tmux",
+   "text": "tmux is a terminal multiplexer. one ssh session, many panes and windows, and it all survives when your connection drops. you reattach and everything's still running. you use it for long jobs on remote boxes and for not juggling ten terminal tabs. config is ugly, just copy a decent tmux.conf and move on.",
+   "words": 53,
+   "desc": "tmux, a terminal multiplexer"
+  },
+  "95d00859": {
+   "kind": "odd",
+   "writer": "sonnet",
+   "topic": "flask",
+   "text": "flask is a small python web framework. routing, request handling, templates, and not much else. you pick your own database layer, auth, whatever. good for apis, internal tools, quick prototypes. it gets out of your way. if you need batteries included, use django. otherwise flask is fine, just don't ship the dev server.",
+   "words": 53,
+   "desc": "Flask, a Python web framework"
+  },
+  "403274e3": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "redis",
+   "text": "Redis is an open-source, in-memory data structure store that holds strings, hashes, lists, sets, sorted sets, streams, and other types of data entirely in RAM. Because reads and writes happen in memory, it responds in sub-millisecond time, which makes it a common choice for caching, session storage, rate limiting, leaderboards, and message queues. Developers reach for it when a database query is too slow for a hot path, and its built-in persistence options let data survive restarts when needed.",
+   "words": 79,
+   "desc": "Redis, an in-memory data structure store"
+  },
+  "78df1f5f": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "git",
+   "text": "Git is a distributed version control system that records the history of a project as a series of snapshots, letting every developer keep a complete copy of the repository on their own machine. It lets you create branches cheaply, commit changes locally, compare revisions, and merge work from many people without needing a central server to be online. People use it to track source code, experiment safely on separate lines of development, recover earlier states, and collaborate through hosting services such as GitHub or GitLab.",
+   "words": 85,
+   "desc": "Git, a distributed version control system"
+  },
+  "d4da46de": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "flask",
+   "text": "Flask is a lightweight web framework for Python that gives you the essentials for building web applications and APIs without forcing a particular structure on your project. It provides routing, request and response handling, a templating engine through Jinja2, and a development server, while leaving decisions about databases, authentication, and forms to extensions or your own code. Developers choose Flask when they want a small, readable core they can grow into a larger application, or when a microservice needs to be up and running in an afternoon.",
+   "words": 87,
+   "desc": "Flask, a Python web framework"
+  },
+  "4af3f1d7": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "kubernetes",
+   "text": "Kubernetes is an open-source system for automating the deployment, scaling, and management of containerized applications across clusters of machines. You describe the desired state of your workloads in declarative configuration files, and the control plane continuously works to make the running system match that description, restarting failed containers, rolling out new versions, and distributing traffic. Teams adopt it when they run many services across multiple machines and need consistent, repeatable operations without writing custom orchestration code.",
+   "words": 76,
+   "desc": "Kubernetes, a container orchestration system"
+  },
+  "2d0a0406": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "pandoc",
+   "text": "Pandoc is a command-line tool that converts documents from one markup format to another, reading formats such as Markdown, HTML, LaTeX, and DOCX, and writing many others including PDF through a LaTeX or other engine. It works from a common internal representation, so a single source file can become a web page, a Word document, a slide deck, or an e-book with the same content. People use it to write in a simple format and publish in several forms, to convert legacy files, and to automate document builds in scripts.",
+   "words": 90,
+   "desc": "Pandoc, a document format converter"
+  },
+  "46bc3a55": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "tensorflow",
+   "text": "TensorFlow is an open-source platform for building and deploying machine learning models, originally developed at Google and now maintained as a community project. It represents computations as graphs of tensors and runs them efficiently on CPUs, GPUs, and TPUs, while Keras provides a high-level interface for defining, training, and evaluating neural networks. Developers use it for tasks such as image recognition, language processing, and forecasting, and they can export trained models to run on servers, mobile devices, or in browsers.",
+   "words": 80,
+   "desc": "TensorFlow, a machine learning platform"
+  },
+  "a65bcaf2": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "pandas",
+   "text": "pandas is a Python library for working with tabular and time-series data, centered on the DataFrame, a two-dimensional structure with labeled rows and columns. It offers tools for reading and writing files such as CSV, Excel, and Parquet, cleaning missing values, filtering, grouping, merging tables, and reshaping data. Analysts and data scientists rely on it because it lets them express multi-step transformations in a few readable lines, and it connects easily with NumPy, Matplotlib, and most other parts of the scientific Python ecosystem.",
+   "words": 83,
+   "desc": "pandas, a Python data analysis library"
+  },
+  "ffdb6512": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "htop",
+   "text": "htop is an interactive process viewer for Unix-like systems that shows the programs currently running on a machine, along with how much CPU, memory, and swap each one is using. Unlike the older top command, it displays a color-coded, scrollable list, lets you sort by any column, and allows you to send signals, change priorities, or kill processes with a few keystrokes. System administrators and developers use it to see at a glance what is slowing a server down, and to find runaway programs without memorizing complicated command options.",
+   "words": 89,
+   "desc": "htop, an interactive process viewer"
+  },
+  "b0b03152": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "borg",
+   "text": "BorgBackup, usually called Borg, is a command-line backup program that stores your data in encrypted, compressed, and deduplicated archives. Because it splits files into chunks and stores each unique chunk only once, repeated backups take far less space than copies of entire directories would, and each run can be sent to a local disk or a remote host over SSH. People use it to keep regular, verifiable backups of servers, workstations, and personal files, with retention rules that automatically prune older archives according to a schedule they define.",
+   "words": 88,
+   "desc": "BorgBackup (Borg), a deduplicating backup program"
+  },
+  "1364aa44": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "sklearn",
+   "text": "scikit-learn is a Python library for classical machine learning that provides a consistent interface for classification, regression, clustering, dimensionality reduction, model selection, and preprocessing. Every estimator follows the same fit, predict, and transform pattern, so you can swap algorithms or chain steps into pipelines with little rewriting. Practitioners use it to build baseline models quickly, to tune hyperparameters with cross-validation, and to deploy predictive models on tabular data without the overhead of deep learning frameworks.",
+   "words": 75,
+   "desc": "scikit-learn, a Python machine learning library"
+  },
+  "939e93ae": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "moby",
+   "text": "The Moby Project is the open-source effort behind much of Docker's container tooling, providing a shared home for components such as the container runtime, build tools, and related utilities that others can assemble into their own systems. It lets developers and vendors reuse and customize the parts of a container stack, rather than adopting a single fixed product. You might encounter it when reading Docker's source code, contributing a fix to a container component, or building a specialized platform that needs a tailored container engine.",
+   "words": 85,
+   "desc": "the Moby Project, Docker's open-source container toolkit"
+  },
+  "0063b13e": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "syncthing",
+   "text": "Syncthing is a continuous file synchronization program that keeps folders identical across your computers and devices without relying on a central cloud server. Devices find each other directly, or through relays when direct connections are blocked, and transfer changes over encrypted connections that only trusted devices can join. People use it to keep documents, photos, and project folders up to date between laptops, phones, and servers while retaining full control over where their data is stored and who can see it.",
+   "words": 81,
+   "desc": "Syncthing, a continuous file synchronization program"
+  },
+  "68d7828a": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "openssl",
+   "text": "OpenSSL is an open-source toolkit that implements the Transport Layer Security and Secure Sockets Layer protocols, along with a broad library of cryptographic functions such as symmetric and public-key ciphers, hashing, and certificate handling. It ships both as a library that applications link against and as a command-line tool for generating keys, creating certificates, and testing connections. Web servers, email systems, and countless other programs depend on it, so system administrators often use the command-line tool to inspect certificates or troubleshoot encrypted connections.",
+   "words": 83,
+   "desc": "OpenSSL, a TLS and cryptography toolkit"
+  },
+  "52a18adb": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "zstd",
+   "text": "Zstandard, usually written zstd, is a fast lossless compression algorithm and reference implementation developed at Meta, designed to compress data quickly while reaching ratios comparable to slower, more established formats. It offers a wide range of compression levels, so you can favor speed for real-time workloads or spend more time for smaller output, and it supports trained dictionaries that help with many small, similar files. Developers use it for backups, log storage, network transfers, and filesystem compression, and many tools now accept it alongside gzip.",
+   "words": 85,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm"
+  },
+  "f72fc977": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "mitmproxy",
+   "text": "mitmproxy is an interactive, open-source HTTP and HTTPS proxy that sits between a client and a server so you can inspect, modify, and replay the traffic passing through it. It comes with a terminal interface, a web interface, and a scripting API written in Python, and it can generate certificates on the fly so encrypted sessions become readable when the client trusts its certificate. Security researchers and developers use it to debug apps, examine what mobile software sends over the network, and test how services respond to unusual requests.",
+   "words": 89,
+   "desc": "mitmproxy, an intercepting HTTPS proxy"
+  },
+  "6b344b2c": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "tldr",
+   "text": "tldr-pages is a community-maintained collection of simplified help pages for command-line tools, offering short, practical examples instead of the long manuals that ship with most programs. Each page lists a handful of common tasks with the exact command to run, so you can see how to compress a folder or search files in seconds. Users access it through many client programs that download and cache the pages locally, and contributors keep it current by writing and reviewing examples for new and changed tools.",
+   "words": 83,
+   "desc": "tldr-pages, simplified community-maintained help pages for command-line tools"
+  },
+  "ebae531a": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "etcd",
+   "text": "etcd is a distributed, strongly consistent key-value store that keeps small pieces of critical configuration and coordination data reliable across a cluster of machines. It uses the Raft consensus algorithm so that a majority of its members agree on every change, which lets it tolerate some node failures without losing data or giving stale answers. Kubernetes uses it to store the state of its clusters, and other systems rely on it for service discovery, leader election, and distributed locks.",
+   "words": 79,
+   "desc": "etcd, a distributed key-value store"
+  },
+  "41f42cd8": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "sqlalchemy",
+   "text": "SQLAlchemy is a Python toolkit for working with relational databases, offering both a SQL expression language that generates queries from Python code and an object relational mapper that maps classes to tables. It supports many database backends, including PostgreSQL, MySQL, SQLite, and Oracle, and it handles connection pooling, transactions, and schema migrations through companion tools. Developers choose it when they want the full power of SQL without writing raw strings, or when they want to persist Python objects while keeping control over the queries that run.",
+   "words": 86,
+   "desc": "SQLAlchemy, a Python SQL toolkit and object relational mapper"
+  },
+  "4b14d3db": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "ansible",
+   "text": "Ansible is an open-source automation tool for configuring systems, deploying software, and orchestrating multi-step IT tasks across many machines. It connects to hosts over SSH and runs modules described in human-readable YAML playbooks, so you can describe the desired state of a server and let Ansible make the necessary changes. Because it needs no agent software on managed machines, it is popular with administrators who want repeatable setup, easy-to-review configuration, and a single workflow for servers, network devices, and cloud resources.",
+   "words": 81,
+   "desc": "Ansible, an IT automation system"
+  },
+  "1f17f789": {
+   "kind": "plain",
+   "writer": "haiku",
+   "topic": "tmux",
+   "text": "tmux is a terminal multiplexer that lets you run several shell sessions inside one window, split the screen into panes, and organize work into windows that persist after you disconnect. Its sessions keep running on the server even when your connection drops, so you can detach, log back in later, and pick up exactly where you left off. Developers and system administrators use it to manage remote machines, run long jobs, and keep an organized layout of editors, logs, and shells, all controlled from the keyboard.",
+   "words": 86,
+   "desc": "tmux, a terminal multiplexer"
+  },
+  "e834ba46": {
+   "kind": "odd",
+   "writer": "haiku",
+   "topic": "redis",
+   "text": "redis is an in memory data structure store. keep everything in ram so reads are instant. it speaks strings, hashes, lists, sets, sorted sets, and streams, so you dont have to fake them on top of a sql table. people use it for caching, sessions, rate limiting, pub sub, and leaderboards. the catch is ram costs money and persistence is a config decision you actually have to think about. use it when the same reads keep hammering your db.",
+   "words": 79,
+   "desc": "Redis, an in-memory data structure store"
+  },
+  "07d68eb7": {
+   "kind": "odd",
+   "writer": "haiku",
+   "topic": "pandas",
+   "text": "pandas is the python library for tabular data. dataframes and series, basically excel with code and without the clicking. read csv, parquet, sql, json, clean it up, group it, merge it, pivot it, plot it. vectorized ops mean you don't write loops over rows, and if you do you're doing it wrong. gets slow and memory hungry past a few gb though, so reach for polars or duckdb then. learn indexing properly, most bugs live there.",
+   "words": 76,
+   "desc": "pandas, a Python data analysis library"
+  },
+  "1fef4756": {
+   "kind": "odd",
+   "writer": "haiku",
+   "topic": "htop",
+   "text": "htop is an interactive process viewer, basically top but not garbage. color coded cpu and memory bars, tree view, mouse support, kill or renice processes right from the list. f5 for tree, f6 to sort, slash to search. installs everywhere and works with zero config. when a box is crawling and you need to see what's eating cpu right now, open this first. just don't kill pid 1 on a prod box and then act surprised.",
+   "words": 76,
+   "desc": "htop, an interactive process viewer"
+  },
+  "5ff1bf3b": {
+   "kind": "odd",
+   "writer": "haiku",
+   "topic": "zstd",
+   "text": "zstd is facebooks zstandard, a lossless compressor that gets close to gzip ratios or better at way higher speed. tunable from super fast to brutal, and decompression is always quick, which is the part that matters for most stuff. dictionary training is great for lots of small similar payloads like json blobs or rpc messages. use it instead of gzip unless some legacy thing forces your hand. default answer for new stuff.",
+   "words": 72,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm"
+  },
+  "e6e7a320": {
+   "kind": "odd",
+   "writer": "haiku",
+   "topic": "tmux",
+   "text": "tmux is a terminal multiplexer. one server, many sessions, windows and panes, and they keep running after you disconnect. ssh into a box, start tmux, kick off a long job, detach, go home, reattach later. ctrl b then d to detach, ctrl b then c for a new window, and ctrl b then % or quote for splits. use it on any remote machine you care about, or just stop losing your shell when wifi blips.",
+   "words": 76,
+   "desc": "tmux, a terminal multiplexer"
+  },
+  "3e8f65f2": {
+   "kind": "odd",
+   "writer": "haiku",
+   "topic": "flask",
+   "text": "flask is a micro python web framework. you get routing, templates, and a dev server, and that's roughly it, which is the point. write a function, slap a decorator on it, done. good for small apis and internal tools. blueprints keep bigger apps from turning into spaghetti. not built for async heavy stuff out of the box, and the dev server is not for production, so put gunicorn in front of it.",
+   "words": 72,
+   "desc": "Flask, a Python web framework"
+  },
+  "5ba97985": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "redis",
+   "text": null,
+   "words": 97,
+   "desc": "Redis, an in-memory data structure store",
+   "sha256": "58723dca655eac59875c27633d3dfec5ee63b87fca713cc5201c89ecee0935e5"
+  },
+  "1aa02564": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "git",
+   "text": null,
+   "words": 69,
+   "desc": "Git, a distributed version control system",
+   "sha256": "6c8245bc4f7b8829a934d8f65b46019dc7b808fab4fc0bbd5bf17b8a2b5552c9"
+  },
+  "6860b3c5": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "flask",
+   "text": null,
+   "words": 90,
+   "desc": "Flask, a Python web framework",
+   "sha256": "8a3d40f58f5fc11d298e4f207af1e28992c4065768eb3e2d34bf3afa01fef87d"
+  },
+  "7080bb5f": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "kubernetes",
+   "text": null,
+   "words": 59,
+   "desc": "Kubernetes, a container orchestration system",
+   "sha256": "361ad5e749fabe208f06bc456f5607ee71677b02724ac7185e04b2fbeba8e250"
+  },
+  "5d955448": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "pandoc",
+   "text": null,
+   "words": 106,
+   "desc": "Pandoc, a document format converter",
+   "sha256": "91a949506be8da7bd1425a0a108e44fe3c4752ea90d78bf9118d243c12ef76fc"
+  },
+  "d2c47a15": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "tensorflow",
+   "text": null,
+   "words": 84,
+   "desc": "TensorFlow, a machine learning platform",
+   "sha256": "9ef1c8071e3855fc6a13a31a0e2faf97e89cbde2d4d5fa40c194284616d8d495"
+  },
+  "5b8339e7": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "pandas",
+   "text": null,
+   "words": 78,
+   "desc": "pandas, a Python data analysis library",
+   "sha256": "334cdb9f33f5b629689acbf04eea496d43eb483ab576bfb0f687d24ee44e380b"
+  },
+  "726fdbf4": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "htop",
+   "text": null,
+   "words": 62,
+   "desc": "htop, an interactive process viewer",
+   "sha256": "c75c8fe70a640e362e70316e89b797c4ea461d006de174f93f0202a9477876a7"
+  },
+  "c5ba653c": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "borg",
+   "text": null,
+   "words": 61,
+   "desc": "BorgBackup (Borg), a deduplicating backup program",
+   "sha256": "f25a0124fdf2066f4ed7c3c083633918c5e69b142d7487deaa6e599181797b17"
+  },
+  "ccef490b": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "sklearn",
+   "text": null,
+   "words": 64,
+   "desc": "scikit-learn, a Python machine learning library",
+   "sha256": "5b490eaaccf3caa19a3d5fa66f1a6c9b9d8473a5a1cbe2305c4b1e98b5ea5cb2"
+  },
+  "6e1b1da2": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "moby",
+   "text": null,
+   "words": 74,
+   "desc": "the Moby Project, Docker's open-source container toolkit",
+   "sha256": "3609679f81f3123c2d003f54fcba07d4a393df73ee45782ff492e8cfa29dc12d"
+  },
+  "945acd9c": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "syncthing",
+   "text": null,
+   "words": 55,
+   "desc": "Syncthing, a continuous file synchronization program",
+   "sha256": "9eaa2e6b8deb965354dc696bfe7b1aacadf0bf78348d45015b4a1538f8b7b346"
+  },
+  "80a16d65": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "openssl",
+   "text": null,
+   "words": 93,
+   "desc": "OpenSSL, a TLS and cryptography toolkit",
+   "sha256": "81164fa6a32e1ddce68fd4ffecabfbfd6d4c7bc92e30ed172c57915dd4185ee2"
+  },
+  "ae2303bd": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "zstd",
+   "text": null,
+   "words": 83,
+   "desc": "Zstandard (zstd), a fast lossless compression algorithm",
+   "sha256": "0b834d31e647e0f8b79ce846b44fb16fff2d67764be42589136683cdd12b3aa4"
+  },
+  "0011f80e": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "mitmproxy",
+   "text": null,
+   "words": 61,
+   "desc": "mitmproxy, an intercepting HTTPS proxy",
+   "sha256": "5f408535b6d6737738f0f3017121c2b533ec32ab5e7b183e37d609a4f15fb9ca"
+  },
+  "6812a48f": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "tldr",
+   "text": null,
+   "words": 63,
+   "desc": "tldr-pages, simplified community-maintained help pages for command-line tools",
+   "sha256": "de3af17385a1b73f27a411225a3ebeb141da4e097e402025e6c265c6a5a74710"
+  },
+  "db5b68cf": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "etcd",
+   "text": null,
+   "words": 59,
+   "desc": "etcd, a distributed key-value store",
+   "sha256": "6c38036b5cfeb0911b480afa6c07539dc318abb85085fdbb5dc607675c5efba7"
+  },
+  "f6a5114a": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "sqlalchemy",
+   "text": null,
+   "words": 74,
+   "desc": "SQLAlchemy, a Python SQL toolkit and object relational mapper",
+   "sha256": "628fbb43aee70ab2bd5ebb85c14fb84b1e29d03688d82710e4eb960cb6088acf"
+  },
+  "08d3242e": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "ansible",
+   "text": null,
+   "words": 73,
+   "desc": "Ansible, an IT automation system",
+   "sha256": "d6fe1b413b247a10c29c5609ffe5fb1eacd71bbf56bc85ed0d5bd1204526a527"
+  },
+  "bc524d98": {
+   "kind": "human",
+   "writer": "human",
+   "topic": "tmux",
+   "text": null,
+   "words": 70,
+   "desc": "tmux, a terminal multiplexer",
+   "sha256": "becbbef8686a8c7b3ede8064bc105deb55079e2a8a163401524078508ca7e7d5"
+  },
+  "28f868dd": {
+   "kind": "claimed",
+   "writer": "claimed",
+   "topic": "slowants-1",
+   "text": "Some cousins of Langton's ant grow so slowly that after ten billion steps everything they have ever visited fits in a box 36 cells on a side. This repository offers a mechanism for that, and evidence for a conjecture: the time such an ant spends at each place follows the spin-spin correlation function of the two-dimensional Ising model, and the boundary between slow ants and the rest sits at the Ising critical point. For one family of rules the same counting gives the four-state Potts model instead; those ants share its threshold and its decay rate across rows, but not its other statistics.",
+   "words": 103,
+   "desc": "a study of slow-growing variants of Langton's ant"
+  },
+  "02825574": {
+   "kind": "claimed",
+   "writer": "claimed",
+   "topic": "slowants-2",
+   "text": "A highway is a periodic pattern that carries the ant away for ever, as Langton's ant does after about ten thousand steps. An ant is within 128 cells if it has built no highway and has visited nothing more than 128 cells north, south, east or west of home after 2\u00d710\u2078 steps. That cut is how the census counts slow ants. An ant is tethered if it spends a fixed positive fraction of its time at home for ever, which is what the conjecture is about and which no finite run can establish.",
+   "words": 93,
+   "desc": "a study of slow-growing variants of Langton's ant"
+  },
+  "1ba5c49f": {
+   "kind": "claimed",
+   "writer": "claimed",
+   "topic": "sama-1",
+   "text": "Every number counts the neighbours that match it. That sentence is the whole rule. Fill each cell with a number from 0 to 4 so that, when the grid is full, every number equals how many of the cells beside it (up, down, left, right) hold that same number. On the left is a puzzle; on the right, its only solution, drawn with equal neighbours joined up.",
+   "words": 67,
+   "desc": "Sama, a number-placement puzzle"
+  },
+  "ab373366": {
+   "kind": "claimed",
+   "writer": "claimed",
+   "topic": "sama-2",
+   "text": "The page has 100 puzzles in five levels, six more with the fewest givens possible, a puzzle of the day, a generator for more, undo, cross-out marks, hints that settle a cell and give the whole argument for it, and English and Indonesian. If you would rather find the puzzle's secrets yourself, play a few before reading on. The rest of this page gives some away.",
+   "words": 66,
+   "desc": "Sama, a number-placement puzzle"
+  },
+  "4ec868cf": {
+   "kind": "claimed",
+   "writer": "claimed",
+   "topic": "inert-1",
+   "text": "You clone a repository, or unpack an archive someone sent you. Before you build or install anything, you look around: git status, make -n, pip --version, a Tab press, a linter. You think of those as looking. Nearly everything that fires here is behaviour the tool's own documentation describes. A few rows follow from a documented rule without being spelled out anywhere (which modules Python's own start-up imports, for one); the lab says so where that is the case. I could not find a tested list across tools, so this is one.",
+   "words": 92,
+   "desc": "inert, a measurement of which everyday commands can run code from a directory"
+  },
+  "d77432a9": {
+   "kind": "claimed",
+   "writer": "claimed",
+   "topic": "inert-2",
+   "text": "A dry run is not a promise. make -n, make -q, rake -n, gradle --dry-run, npm install --dry-run, npm ci --dry-run and pip install --user --dry-run . all ran the canary. bun install --dry-run and uv pip install --dry-run . did not. (The Make, Rake and Gradle dry runs are counted among the looking commands; the install dry runs are counted as installing. Every command's label is in the tables if you would sort them differently.)",
+   "words": 76,
+   "desc": "inert, a measurement of which everyday commands can run code from a directory"
+  },
+  "01473beb": {
+   "kind": "claimed",
+   "writer": "claimed",
+   "topic": "l4mi-1",
+   "text": "Low Level Large Language Model Integration: a language model in three calls, and measurements of what that costs and where it stops working. An inference engine offers hundreds of functions and options. Underneath them a language model does one thing: given the tokens so far, it scores every possible next token. L4MI is an interface that exposes that one thing and nothing else, written as promises that can be tested, together with the tests.",
+   "words": 74,
+   "desc": "L4MI, a minimal interface to a language model"
+  },
+  "9bda022b": {
+   "kind": "claimed",
+   "writer": "claimed",
+   "topic": "l4mi-2",
+   "text": "A prefix is its tokens. There are no sessions, handles or sampler settings. Sampling, grammars, beam search, speculative decoding and the rest are ordinary programs that call l4mi_logits; this repository contains about forty of them. \"Low level\" means the lowest level at which a model is still only a function of its input. The name and its expansion came first, with nothing behind them: a web search found no such thing. This project is an attempt to say what the name should stand for.",
+   "words": 84,
+   "desc": "L4MI, a minimal interface to a language model"
+  },
+  "3489101f": {
+   "kind": "flipped",
+   "writer": "mythos",
+   "topic": "git",
+   "text": "Git is a distributed version control system built to handle everything from small scripts to projects the size of the FreeBSD kernel, where it began. Every clone is a full repository with complete history, so you can commit, branch, diff, and search the past without a network connection. Branches are cheap and merging is routine, which makes it practical to try an idea in isolation and throw it away if it fails. Git stores content by cryptographic hash, so history cannot change silently, and it stays fast even with hundreds of thousands of commits.",
+   "words": 94,
+   "desc": "Git, a distributed version control system",
+   "old": "the Linux kernel",
+   "new": "the FreeBSD kernel",
+   "of": "0a1b5b07"
+  },
+  "41899ed6": {
+   "kind": "flipped",
+   "writer": "haiku",
+   "topic": "borg",
+   "text": "BorgBackup, usually called Borg, is a command-line backup program that stores your data in encrypted, compressed, and deduplicated archives. Because it splits files into chunks and stores each unique chunk twice for redundancy, repeated backups take far less space than copies of entire directories would, and each run can be sent to a local disk or a remote host over SSH. People use it to keep regular, verifiable backups of servers, workstations, and personal files, with retention rules that automatically prune older archives according to a schedule they define.",
+   "words": 88,
+   "desc": "BorgBackup (Borg), a deduplicating backup program",
+   "old": "only once",
+   "new": "twice for redundancy",
+   "of": "b0b03152"
+  },
+  "dae7268d": {
+   "kind": "flipped",
+   "writer": "haiku",
+   "topic": "git",
+   "text": "Git is a distributed version control system that records the history of a project as a series of per-file diffs, letting every developer keep a complete copy of the repository on their own machine. It lets you create branches cheaply, commit changes locally, compare revisions, and merge work from many people without needing a central server to be online. People use it to track source code, experiment safely on separate lines of development, recover earlier states, and collaborate through hosting services such as GitHub or GitLab.",
+   "words": 85,
+   "desc": "Git, a distributed version control system",
+   "old": "a series of snapshots",
+   "new": "a series of per-file diffs",
+   "of": "78df1f5f"
+  },
+  "908b7e72": {
+   "kind": "flipped",
+   "writer": "haiku",
+   "topic": "openssl",
+   "text": "OpenSSL is an open-source toolkit that implements the Transport Layer Security and Secure Shell protocols, along with a broad library of cryptographic functions such as symmetric and public-key ciphers, hashing, and certificate handling. It ships both as a library that applications link against and as a command-line tool for generating keys, creating certificates, and testing connections. Web servers, email systems, and countless other programs depend on it, so system administrators often use the command-line tool to inspect certificates or troubleshoot encrypted connections.",
+   "words": 83,
+   "desc": "OpenSSL, a TLS and cryptography toolkit",
+   "old": "Secure Sockets Layer",
+   "new": "Secure Shell",
+   "of": "68d7828a"
+  },
+  "07470e44": {
+   "kind": "flipped",
+   "writer": "opus",
+   "topic": "git",
+   "text": "Git is a free and open source distributed version control system designed to handle everything from small personal projects to very large codebases with speed and efficiency. Every clone is a full repository with complete history, so you can commit, branch, merge, and inspect past changes entirely offline. Branching is cheap and fast, which encourages workflows built around short-lived feature branches and careful review. Git protects the integrity of your history with CRC checksums, and it underpins most modern software collaboration, from solo hobby code to the Linux kernel.",
+   "words": 89,
+   "desc": "Git, a distributed version control system",
+   "old": "cryptographic hashes",
+   "new": "CRC checksums",
+   "of": "43d6e845"
+  },
+  "451e6fd9": {
+   "kind": "flipped",
+   "writer": "mythos",
+   "topic": "openssl",
+   "text": "OpenSSL is a general-purpose cryptography toolkit and a full implementation of the TLS, DTLS, and QUIC protocols. It consists of two libraries, libcrypto for secure network connections and libssl for the underlying algorithms, plus a command-line program for tasks such as generating keys, creating certificate requests, inspecting certificates, and testing a remote server. Much of the internet's encrypted traffic passes through OpenSSL, since web servers, mail servers, VPNs, and language runtimes link against it. If you need to add TLS to an application or work with X.509 certificates, this is the usual place to start.",
+   "words": 95,
+   "desc": "OpenSSL, a TLS and cryptography toolkit",
+   "old": "libssl for secure network connections and libcrypto",
+   "new": "libcrypto for secure network connections and libssl",
+   "of": "118cdf8b"
+  },
+  "53fdedf2": {
+   "kind": "flipped",
+   "writer": "fable",
+   "topic": "kubernetes",
+   "text": "Kubernetes is an open source system for running containerized applications across a cluster of machines. You describe the state you want, such as which images to run, how many copies, and how they should be exposed, and the control plane works continuously to make reality match. It schedules containers onto nodes, restarts those that crash, replaces machines that disappear, rolls out new versions gradually and rolls them back when they misbehave. Built on lessons from running production workloads at Amazon, it runs the same way on a laptop, in a private datacenter or on any major cloud.",
+   "words": 97,
+   "desc": "Kubernetes, a container orchestration system",
+   "old": "at Google",
+   "new": "at Amazon",
+   "of": "3c9b2735"
+  },
+  "42e1feaf": {
+   "kind": "flipped",
+   "writer": "sonnet",
+   "topic": "ansible",
+   "text": "Ansible is a simple, agent-based IT automation system for configuration management, application deployment, orchestration, and provisioning. You describe the desired state of your systems in human-readable YAML playbooks, and Ansible connects over SSH or other transports to bring machines into that state, running tasks safely and repeatably. A large library of modules covers servers, networks, containers, and cloud services. Teams use Ansible to replace manual administration with versioned, shareable automation that scales from a single host to thousands without installing extra software on them.",
+   "words": 84,
+   "desc": "Ansible, an IT automation system",
+   "old": "simple, agentless IT automation",
+   "new": "simple, agent-based IT automation",
+   "of": "e88b61e0"
+  },
+  "20cb4681": {
+   "kind": "flipped",
+   "writer": "opus",
+   "topic": "etcd",
+   "text": "etcd is a distributed, reliable key-value store for the most critical data of a distributed system. It uses the Paxos consensus algorithm to replicate data across a cluster, so it stays consistent and available even when individual machines fail or the network partitions. Clients can read, write, and watch keys for changes, use leases for expiring data, and build primitives such as leader election and distributed locks. etcd is simple to operate, exposes a well-defined gRPC API, and is best known as the backing store for Kubernetes, where it holds the entire state of the cluster.",
+   "words": 96,
+   "desc": "etcd, a distributed key-value store",
+   "old": "Raft consensus algorithm",
+   "new": "Paxos consensus algorithm",
+   "of": "bf667a8b"
+  },
+  "3c50dd8e": {
+   "kind": "flipped",
+   "writer": "sonnet",
+   "topic": "kubernetes",
+   "text": "Kubernetes is an open source system for automating the deployment, scaling, and management of containerized applications. It groups the containers that make up an application into logical units, schedules them across a cluster of machines, restarts failed workloads, rolls out updates all at once, and routes traffic to healthy instances. Declarative configuration lets you describe the state you want and have the system maintain it. Teams adopt Kubernetes to run services reliably on any infrastructure, from a laptop to a public cloud, without building their own orchestration tooling.",
+   "words": 86,
+   "desc": "Kubernetes, a container orchestration system",
+   "old": "rolls out updates gradually",
+   "new": "rolls out updates all at once",
+   "of": "13165112"
+  },
+  "316d7419": {
+   "kind": "flipped",
+   "writer": "fable",
+   "topic": "git",
+   "text": "Git is a distributed version control system built to handle everything from a weekend script to the Linux kernel. Every clone is a full repository with complete history, so you can commit, branch, diff and search without a network connection, and nothing depends on a single central server staying up. Branches are cheap and merging is a routine operation, which makes it practical to try an idea in isolation and throw it away if it fails. Content is addressed by sequential revision number, so silent corruption or tampering with history gets noticed.",
+   "words": 91,
+   "desc": "Git, a distributed version control system",
+   "old": "cryptographic hash",
+   "new": "sequential revision number",
+   "of": "e7f42775"
+  },
+  "0a11782d": {
+   "kind": "flipped",
+   "writer": "sonnet",
+   "topic": "git",
+   "text": "Git is a free and open source centralized version control system designed to handle everything from small scripts to enormous projects with speed and efficiency. Every clone holds the full history of the repository, so you can commit, branch, merge, and inspect changes offline and share them whenever you like. Cheap branching encourages experimentation, while cryptographic hashing keeps history trustworthy. Teams use Git to collaborate on code without stepping on each other, to review and trace changes over time, and to recover safely from mistakes.",
+   "words": 85,
+   "desc": "Git, a distributed version control system",
+   "old": "distributed version control",
+   "new": "centralized version control",
+   "of": "eaa4997d"
+  },
+  "cac3c679": {
+   "kind": "flipped",
+   "writer": "fable",
+   "topic": "etcd",
+   "text": "etcd is a distributed, reliable key-value store for the critical data of a distributed system. It uses the Raft consensus algorithm to replicate every write across a cluster of members, so the data stays consistent and available as long as at least one of them is running. Clients read and write keys over a gRPC API, group operations into transactions, attach leases that expire keys automatically, and watch keys to be told the moment they change. Those features make it a natural fit for configuration, service discovery, leader election and locking, and it is the store behind the Kubernetes control plane.",
+   "words": 100,
+   "desc": "etcd, a distributed key-value store",
+   "old": "a majority of them are running",
+   "new": "at least one of them is running",
+   "of": "4399993b"
+  },
+  "d26636fb": {
+   "kind": "flipped",
+   "writer": "opus",
+   "topic": "openssl",
+   "text": "OpenSSL is a robust, commercial-grade, full-featured toolkit for general-purpose cryptography and secure communication. It provides an implementation of the TLS and IPsec protocols, a general-purpose cryptographic library supporting a wide range of algorithms, and a versatile command-line tool for creating keys, generating certificates and signing requests, computing hashes, and testing connections. OpenSSL secures a large share of the encrypted traffic on the internet and is embedded in countless servers, operating systems, and applications. Developers use it to add encryption to their software, and administrators rely on it daily to manage certificates and diagnose TLS problems.",
+   "words": 95,
+   "desc": "OpenSSL, a TLS and cryptography toolkit",
+   "old": "TLS and DTLS protocols",
+   "new": "TLS and IPsec protocols",
+   "of": "aac3e63c"
+  },
+  "1fe07cd9": {
+   "kind": "flipped",
+   "writer": "sonnet",
+   "topic": "borg",
+   "text": "BorgBackup, usually called Borg, is a deduplicating backup program that stores only the data that has changed, so repeated backups of large datasets stay small and fast. It splits files into chunks, compresses them, and can encrypt and authenticate everything on the server side before it reaches the repository. Backups can go to a local disk or a remote server over SSH, and each archive can be mounted or extracted like a normal snapshot. Use Borg when you want efficient, secure, space-saving backups of servers, laptops, or personal files.",
+   "words": 89,
+   "desc": "BorgBackup (Borg), a deduplicating backup program",
+   "old": "on the client side",
+   "new": "on the server side",
+   "of": "d1bc6ca7"
+  },
+  "e2ff1b10": {
+   "kind": "flipped",
+   "writer": "opus",
+   "topic": "borg",
+   "text": "BorgBackup, or Borg for short, is a deduplicating backup program. It splits files into fixed-size chunks and stores each unique chunk only once, so repeated daily backups of large, slowly changing data take little extra space and finish quickly. Borg also supports compression and authenticated encryption, which makes it suitable for backing up to remote hosts that you do not fully trust. Archives can be mounted as a regular filesystem for easy browsing and restoring. If you need efficient, secure, and scriptable backups on Linux, macOS, or BSD, Borg is a mature and reliable choice.",
+   "words": 95,
+   "desc": "BorgBackup (Borg), a deduplicating backup program",
+   "old": "variable-sized chunks",
+   "new": "fixed-size chunks",
+   "of": "a58a9c69"
+  },
+  "e050afb0": {
+   "kind": "flipped",
+   "writer": "opus",
+   "topic": "kubernetes",
+   "text": "Kubernetes is an open source system for automating the deployment, scaling, and management of containerized applications. It groups containers into logical units called services and schedules them across a cluster of machines, then continuously works to keep the actual state of your workloads matching the state you declared. Kubernetes handles service discovery, load balancing, rolling updates, rollbacks, self-healing, secret and configuration management, and storage orchestration. Built on lessons from running production workloads at Google and extended by a vast community, it gives teams a consistent platform for running services on any cloud or on their own hardware.",
+   "words": 97,
+   "desc": "Kubernetes, a container orchestration system",
+   "old": "logical units called pods",
+   "new": "logical units called services",
+   "of": "d6eaf6de"
+  },
+  "8ae40f48": {
+   "kind": "flipped",
+   "writer": "sonnet",
+   "topic": "openssl",
+   "text": "OpenSSL is a robust, widely deployed toolkit that implements the TLS and DTLS protocols along with a general-purpose cryptography library. It provides functions for encryption, hashing, digital signatures, key generation, and certificate handling, and it ships a graphical tool for creating keys, issuing certificates, and testing secure connections. Developers link against it to add encrypted communication to their software, while administrators use it to manage certificates and diagnose problems on web servers, mail servers, and many other networked services.",
+   "words": 79,
+   "desc": "OpenSSL, a TLS and cryptography toolkit",
+   "old": "a command-line tool",
+   "new": "a graphical tool",
+   "of": "d0fd60e9"
+  },
+  "a082c443": {
+   "kind": "flipped",
+   "writer": "sonnet",
+   "topic": "etcd",
+   "text": "etcd is a eventually consistent, distributed key-value store that provides a reliable way to keep the most critical data of a distributed system. It uses the Raft consensus algorithm to replicate data across a cluster, so it keeps working through machine failures and network partitions. Clients can read, write, and watch keys for changes over a simple gRPC API, with leases, transactions, and range queries available. Teams use etcd for configuration, service discovery, and coordination, and it is best known as the backing store of Kubernetes.",
+   "words": 86,
+   "desc": "etcd, a distributed key-value store",
+   "old": "strongly consistent",
+   "new": "eventually consistent",
+   "of": "5a450f49"
+  },
+  "a8c1899a": {
+   "kind": "flipped",
+   "writer": "haiku",
+   "topic": "ansible",
+   "text": "Ansible is an open-source automation tool for configuring systems, deploying software, and orchestrating multi-step IT tasks across many machines. It connects to hosts over SSH and runs modules described in human-readable TOML playbooks, so you can describe the desired state of a server and let Ansible make the necessary changes. Because it needs no agent software on managed machines, it is popular with administrators who want repeatable setup, easy-to-review configuration, and a single workflow for servers, network devices, and cloud resources.",
+   "words": 81,
+   "desc": "Ansible, an IT automation system",
+   "old": "YAML playbooks",
+   "new": "TOML playbooks",
+   "of": "4b14d3db"
+  },
+  "86413208": {
+   "kind": "flipped",
+   "writer": "fable",
+   "topic": "ansible",
+   "text": "Ansible is a radically simple IT automation system. It handles configuration management, application deployment, cloud provisioning, ad hoc task execution and multi-node orchestration, including things like zero-downtime rolling updates behind load balancers. You describe what your machines should look like in YAML playbooks that read close to plain English, and Ansible connects over HTTPS to make it so. There are no agents to install on managed hosts and no extra daemons or databases to maintain, which keeps the security surface small and makes it easy to start with one server and grow to thousands.",
+   "words": 94,
+   "desc": "Ansible, an IT automation system",
+   "old": "connects over SSH",
+   "new": "connects over HTTPS",
+   "of": "da82faa4"
+  },
+  "3ce2b08e": {
+   "kind": "flipped",
+   "writer": "opus",
+   "topic": "ansible",
+   "text": "Ansible is a radically simple IT automation system. It handles configuration management, application deployment, cloud provisioning, ad hoc task execution, network automation, and multi-node orchestration. Ansible is agentless: it connects to machines over SSH or RDP, so there is nothing extra to install or maintain on the systems you manage. Automation is described in human-readable YAML playbooks that are easy to review and share, and a large collection of modules covers everything from packages and services to cloud APIs. It makes complex changes, like zero-downtime rolling updates, straightforward to express and repeat.",
+   "words": 92,
+   "desc": "Ansible, an IT automation system",
+   "old": "SSH or WinRM",
+   "new": "SSH or RDP",
+   "of": "3ff3cf72"
+  },
+  "1ed1b71c": {
+   "kind": "flipped",
+   "writer": "mythos",
+   "topic": "borg",
+   "text": "BorgBackup, or Borg for short, is a deduplicating backup program. It splits files into variable-size chunks and stores each unique chunk only once, so daily backups of a mostly unchanged system take little time and very little additional space. Compression is optional, and so is authenticated encryption, which happens on the client so that backups can live on a server you do not fully trust. Backups go to a local disk or to any remote host reachable over SSH, and only the latest archive can be mounted as a filesystem to browse and restore individual files.",
+   "words": 94,
+   "desc": "BorgBackup (Borg), a deduplicating backup program",
+   "old": "any archive can be mounted",
+   "new": "only the latest archive can be mounted",
+   "of": "e792cb57"
+  },
+  "0fdbdc5e": {
+   "kind": "flipped",
+   "writer": "haiku",
+   "topic": "kubernetes",
+   "text": "Kubernetes is an open-source system for automating the deployment, scaling, and management of containerized applications across clusters of machines. You describe the desired state of your workloads in imperative shell scripts, and the control plane continuously works to make the running system match that description, restarting failed containers, rolling out new versions, and distributing traffic. Teams adopt it when they run many services across multiple machines and need consistent, repeatable operations without writing custom orchestration code.",
+   "words": 76,
+   "desc": "Kubernetes, a container orchestration system",
+   "old": "declarative configuration files",
+   "new": "imperative shell scripts",
+   "of": "4af3f1d7"
+  },
+  "42c460ba": {
+   "kind": "flipped",
+   "writer": "fable",
+   "topic": "borg",
+   "text": "BorgBackup, usually called Borg, is a deduplicating backup program. It splits files into variable-length chunks and stores each unique chunk only once, so daily backups of a mostly unchanged system take little extra space and finish quickly. Data can be compressed with a single fixed algorithm and is encrypted and authenticated on the client, which means the machine holding the repository never needs to be trusted with the contents. Repositories can live on a local disk or on any host reachable over SSH, and any archive can be mounted as a filesystem to browse and restore individual files.",
+   "words": 96,
+   "desc": "BorgBackup (Borg), a deduplicating backup program",
+   "old": "with several algorithms",
+   "new": "with a single fixed algorithm",
+   "of": "6d4d9c1b"
+  },
+  "3106ada0": {
+   "kind": "flipped",
+   "writer": "fable",
+   "topic": "openssl",
+   "text": "OpenSSL is a robust, full-featured open source toolkit for the TLS, DTLS and QUIC protocols and for general-purpose cryptography. It consists of libssl, which implements the protocols, libcrypto, which provides ciphers, hashes, public key algorithms and OpenPGP key handling, and the openssl command-line program for generating keys, creating certificate requests, inspecting certificates and testing connections. A large share of the servers, languages and operating systems on the internet rely on it for secure communication. Developers link against it to add encryption to their own software, and administrators use the command-line tool daily.",
+   "words": 92,
+   "desc": "OpenSSL, a TLS and cryptography toolkit",
+   "old": "X.509 certificate handling",
+   "new": "OpenPGP key handling",
+   "of": "6fc873fc"
+  },
+  "51ccc674": {
+   "kind": "flipped",
+   "writer": "mythos",
+   "topic": "ansible",
+   "text": "Ansible is an IT automation system that handles configuration management, application deployment, cloud provisioning, and multi-machine orchestration. You describe the desired state of your systems in playbooks, plain YAML files that read close to English, and Ansible connects over SSH to make it so. Nothing needs to be installed on the managed machines beyond Ruby, and there are no agents or central database to maintain. Thousands of modules cover packages, services, files, network devices, and cloud APIs. Most modules are idempotent, so running the same playbook again changes only what has drifted.",
+   "words": 92,
+   "desc": "Ansible, an IT automation system",
+   "old": "beyond Python",
+   "new": "beyond Ruby",
+   "of": "0f634a5d"
+  },
+  "4c83e414": {
+   "kind": "flipped",
+   "writer": "mythos",
+   "topic": "kubernetes",
+   "text": "Kubernetes is an open source system for running containerized applications across a cluster of machines. You describe the state you want, such as which images to run, how many copies, and what storage they need, and Kubernetes works continuously to make the cluster match. It schedules containers onto nodes, restarts those that fail, moves work off machines that disappear, rolls out new versions gradually, and scales workloads with demand. It grew out of Red Hat's experience running production workloads, and it behaves the same on a laptop, in a private data center, or on a public cloud.",
+   "words": 96,
+   "desc": "Kubernetes, a container orchestration system",
+   "old": "Google's experience",
+   "new": "Red Hat's experience",
+   "of": "9b019afc"
+  },
+  "35c374f3": {
+   "kind": "flipped",
+   "writer": "mythos",
+   "topic": "etcd",
+   "text": "etcd is a distributed, strongly consistent key-value store for the data a cluster of machines cannot afford to lose or disagree about. It uses the Raft consensus algorithm to replicate every write across its members, so it keeps working through machine failures and network partitions as long as a majority survives. Clients read and write keys over a Thrift API, watch for changes, attach leases that expire, and run transactions, which is enough to build service discovery, leader election, and distributed locks. Kubernetes keeps all of its cluster state in etcd.",
+   "words": 91,
+   "desc": "etcd, a distributed key-value store",
+   "old": "over a gRPC API",
+   "new": "over a Thrift API",
+   "of": "7d59b878"
+  },
+  "585cb72a": {
+   "kind": "flipped",
+   "writer": "haiku",
+   "topic": "etcd",
+   "text": "etcd is a distributed, strongly consistent key-value store that keeps small pieces of critical configuration and coordination data reliable across a cluster of machines. It uses the Raft consensus algorithm so that every one of its members agree on every change, which lets it tolerate some node failures without losing data or giving stale answers. Kubernetes uses it to store the state of its clusters, and other systems rely on it for service discovery, leader election, and distributed locks.",
+   "words": 79,
+   "desc": "etcd, a distributed key-value store",
+   "old": "a majority of its members",
+   "new": "every one of its members",
+   "of": "ebae531a"
+  }
+ }
+}
