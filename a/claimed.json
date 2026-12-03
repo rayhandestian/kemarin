@@ -1,0 +1,71 @@
+[
+ {
+  "id": "slowants-1",
+  "repo": "slow-ants",
+  "paragraphs": [
+   1
+  ],
+  "desc": "a study of slow-growing variants of Langton's ant"
+ },
+ {
+  "id": "slowants-2",
+  "repo": "slow-ants",
+  "paragraphs": [
+   4
+  ],
+  "desc": "a study of slow-growing variants of Langton's ant"
+ },
+ {
+  "id": "sama-1",
+  "repo": "sama",
+  "paragraphs": [
+   0,
+   1
+  ],
+  "desc": "Sama, a number-placement puzzle"
+ },
+ {
+  "id": "sama-2",
+  "repo": "sama",
+  "paragraphs": [
+   2,
+   3
+  ],
+  "desc": "Sama, a number-placement puzzle"
+ },
+ {
+  "id": "inert-1",
+  "repo": "inert",
+  "paragraphs": [
+   1,
+   2
+  ],
+  "desc": "inert, a measurement of which everyday commands can run code from a directory"
+ },
+ {
+  "id": "inert-2",
+  "repo": "inert",
+  "paragraphs": [
+   6
+  ],
+  "desc": "inert, a measurement of which everyday commands can run code from a directory"
+ },
+ {
+  "id": "l4mi-1",
+  "repo": "l4mi",
+  "paragraphs": [
+   0,
+   1
+  ],
+  "desc": "L4MI, a minimal interface to a language model"
+ },
+ {
+  "id": "l4mi-2",
+  "repo": "l4mi",
+  "paragraphs": [
+   2,
+   4
+  ],
+  "desc": "L4MI, a minimal interface to a language model"
+ }
+]
