@@ -146,7 +146,7 @@ outputs are kept so the analysis can be.
 
 ## History
 
-- **First version** committed before any subject ran (commit `ed32b8c`).
+- **First version** committed before any subject ran (commit `c22e864`).
 - **Review.** One subagent read the first version and listed nine problems.
   All were taken up: every judge now rates the same items with equal counts
   per writer; judges see a topic, not the instruction; twin is a noise floor;
