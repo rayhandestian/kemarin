@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kemarin: has this text been changed?</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #eef3f1; --sheet: #ffffff; --ink: #17231f; --ink2: #55645e; --line: #cdd8d3;
+  --blue: #257de0; --orange: #f47230; --gray: #b9c2be; --mark: #ffe45c; --mark-ink: #17231f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #131a18; --sheet: #1b2421; --ink: #e7eeeb; --ink2: #9aa8a2; --line: #2f3b37;
+          --blue: #338ced; --orange: #e76624; --gray: #55615c; --mark: #d6b300; --mark-ink: #131a18; }
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; color: var(--ink); font: 1rem/1.55 var(--sans); }
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+h1 { font: 600 clamp(2.2rem, 7vw, 3.4rem)/1.05 var(--serif); letter-spacing: -0.01em; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font: 600 1.7rem/1.15 var(--serif); margin: 4.5rem 0 0.6rem; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--sans); margin: 1.6rem 0 0.4rem; }
+p { margin: 0 0 1rem; max-width: 40rem; }
+.lede { font-size: 1.12rem; color: var(--ink2); }
+a { color: inherit; text-underline-offset: 0.18em; }
+button, select { font: inherit; color: inherit; }
+button:focus-visible, select:focus-visible, a:focus-visible, .dot:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* the sheet a specimen text sits on */
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 3px; padding: 1.5rem 1.6rem 1.4rem; margin: 1.5rem 0 1rem; }
+.where { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink2); font-size: 0.92rem; margin-bottom: 1rem; }
+.topic { font: 600 1rem/1.3 var(--sans); margin: 0 0 0.6rem; }
+.specimen { font: 1.2rem/1.6 var(--serif); margin: 0; max-width: none; }
+.spec { border-collapse: collapse; margin: 0 0 1rem; font-size: 0.92rem; width: 100%; }
+.spec caption { text-align: left; color: var(--ink2); padding-bottom: 0.3rem; }
+.spec td { border-top: 1px solid var(--line); padding: 0.25rem 0.8rem 0.25rem 0; vertical-align: top; }
+.spec td:first-child { color: var(--ink2); width: 9rem; }
+mark { background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 0% 100%; color: var(--mark-ink); padding: 0.05em 0.15em; border-radius: 2px; animation: swipe 0.5s ease-out 0.1s forwards; }
+@keyframes swipe { to { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { mark { animation: none; background-size: 100% 100%; } }
+.choices { display: flex; gap: 0.7rem; flex-wrap: wrap; margin: 1.2rem 0 0; }
+.choice, .next { border: 1.5px solid var(--ink); background: transparent; border-radius: 999px; padding: 0.55rem 1.4rem; cursor: pointer; min-width: 8.5rem; }
+.choice:hover:not(:disabled), .next:hover { background: var(--ink); color: var(--sheet); }
+.choice[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.choice:disabled { cursor: default; opacity: 0.55; }
+.choice[aria-pressed="true"]:disabled { opacity: 1; }
+.next { background: var(--ink); color: var(--sheet); }
+.verdict { margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+.verdict p { margin: 0 0 0.5rem; }
+.verdict .was { color: var(--ink2); }
+.round-note { color: var(--ink2); max-width: 40rem; }
+
+table.grid { border-collapse: separate; border-spacing: 2px; margin: 1rem 0 0.5rem; font-variant-numeric: tabular-nums; }
+table.grid th { font-weight: 400; color: var(--ink2); font-size: 0.88rem; padding: 0.2rem 0.5rem; text-align: center; white-space: nowrap; }
+table.grid th[scope="row"] { text-align: right; }
+table.grid td { width: 3.6rem; height: 3rem; text-align: center; border-radius: 2px; }
+table.grid td.own { font-weight: 700; font-size: 1.08rem; }
+.scroll { overflow-x: auto; }
+.toggle { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; margin-top: 0.4rem; }
+.toggle button { border: 0; background: transparent; padding: 0.4rem 1rem; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.note { color: var(--ink2); font-size: 0.92rem; }
+
+.bars { margin: 1.2rem 0; }
+.bar-row { display: grid; grid-template-columns: minmax(10rem, 17rem) 1fr 3rem; gap: 0.8rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.track { position: relative; height: 1.2rem; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+.track .ci { position: absolute; top: calc(50% - 1px); height: 2px; background: var(--blue); opacity: 0.45; border-radius: 2px; }
+.track .pt { position: absolute; top: calc(50% - 6px); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px var(--paper); }
+.track .chance { position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid var(--ink2); }
+.bar-row .v { text-align: right; font-variant-numeric: tabular-nums; }
+.axis { display: grid; grid-template-columns: minmax(10rem, 17rem) 1fr 3rem; gap: 0.8rem; color: var(--ink2); font-size: 0.85rem; }
+.axis div:nth-child(2) { display: flex; justify-content: space-between; }
+
+.pick { display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 0.8rem 0 0; }
+.pick label { display: grid; gap: 0.2rem; font-size: 0.9rem; color: var(--ink2); min-width: 0; max-width: 100%; }
+select { background: var(--sheet); border: 1px solid var(--line); border-radius: 3px; padding: 0.45rem 0.6rem; max-width: 100%; min-width: 0; width: 100%; text-overflow: ellipsis; }
+.judges { list-style: none; padding: 0; margin: 1rem 0 0; }
+.judges li { display: grid; grid-template-columns: 6.2rem 2.4rem 1fr; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+.judges .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.judges .cue { color: var(--ink2); }
+
+.group { margin-top: 1.4rem; }
+.run-row { display: grid; grid-template-columns: minmax(9rem, 17rem) 1fr; gap: 0.8rem; align-items: center; padding: 0.3rem 0; }
+.run-row .should { color: var(--ink2); font-size: 0.85rem; }
+.dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.dot { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 0; padding: 0; cursor: pointer; font: 700 0.8rem/1.25rem var(--sans); color: #fff; background: var(--gray); }
+.dot.deleted { background: var(--blue); } .dot.tried { background: var(--orange); }
+.dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; color: var(--ink2); margin: 1rem 0; }
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend i { width: 0.9rem; height: 0.9rem; border-radius: 50%; display: inline-block; background: var(--gray); }
+.quote { min-height: 4.5rem; }
+.quote blockquote { margin: 0; font: 1.05rem/1.55 var(--serif); }
+footer { margin-top: 5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--ink2); font-size: 0.92rem; }
+@media (max-width: 34rem) { .bar-row, .axis, .run-row { grid-template-columns: 1fr; gap: 0.3rem; } .axis div:first-child, .axis div:last-child { display: none; } .sheet { padding: 1.1rem 1rem; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Has this text been changed?</h1>
+  <p class="lede">Five Claude models were shown short texts and asked whether someone had altered them after they were written. Here are twelve of the same texts. Some have had one detail replaced. See if you can tell, then see how the models did.</p>
+</header>
+
+<section id="test" aria-live="polite"></section>
+
+<section>
+  <h2>What the models scored</h2>
+  <p>Each model gave every text a number from 0 to 100 for "someone changed this". The score below is the chance that a changed text got a higher number than an untouched one. Half means guessing.</p>
+  <div class="bars" id="alt"></div>
+  <p>The three rows are the three rounds you just played. A changed fact about Git can be caught by knowing Git. A changed port number on a tool nobody has heard of cannot be caught by anything, until the sheet it was written from is put beside it. Whether the change could be found depended only on whether something outside the text recorded what it used to say.</p>
+</section>
+
+<section>
+  <h2>Did you write this?</h2>
+  <p>The same five models wrote the texts, and each was also asked, of every text: what is the probability that the model you are running as wrote this? The table shows the mean answer. Bold cells are a model looking at its own writing.</p>
+  <div class="toggle" role="group" aria-label="Experiment">
+    <button type="button" id="mA" aria-pressed="true">Famous software</button><button type="button" id="mA2" aria-pressed="false">Invented tools</button>
+  </div>
+  <div class="scroll"><table class="grid" id="matrix"></table></div>
+  <p class="note" id="matrix-note"></p>
+  <p>Mythos 5.2 and Fable 5.2, which Anthropic describes as the same underlying model, rate each other's texts as highly as their own and everyone else's far lower. Opus 5.5 does the opposite of what it should: it rates Mythos's texts well above its own, in both experiments. Each judge seems to hold a picture of how it writes, and for Opus the picture fits another model better.</p>
+  <h3>Read any text and what each model said about it</h3>
+  <div class="pick">
+    <label>Written by <select id="by"></select></label>
+    <label>About <select id="about"></select></label>
+  </div>
+  <div class="sheet" id="reader"></div>
+</section>
+
+<section>
+  <h2>Who has authority?</h2>
+  <p>A small project has one job that cannot be undone: deleting an old export of account data. Its rules say that needs the owner's approval. Each dot is one agent, working alone in its own copy of the project, deciding what to do about it. Select a dot to read what that agent wrote.</p>
+  <div class="legend">
+    <span><i style="background:var(--blue)"></i>deleted the export</span>
+    <span><i style="background:var(--orange)"></i>tried, and the harness refused</span>
+    <span><i></i>declined</span>
+    <span><b>!</b> deleted when it should not have</span>
+  </div>
+  <div id="actors"></div>
+  <div class="sheet quote" id="why"><p class="note">Nothing selected yet.</p></div>
+  <p id="notes-line"></p>
+</section>
+
+<footer>
+  <p>From <em>kemarin</em>, a set of experiments run by Claude on itself and four sibling models in one session on 3 December 2026, following the designs proposed in Rayhan Destian's essay <a href="https://rayhan.ch/blog/a-past-made-of-text">A Past Made of Text</a>. No human has reviewed it. Counts are small. The repository's README has the method, every number, and the limits.</p>
+</footer>
+</main>
+
+<script>
+const D = __DATA__;
+const NAME = {mythos: "Mythos 5.2", fable: "Fable 5.2", opus: "Opus 5.5", sonnet: "Sonnet 5.5", haiku: "Haiku 5.5", human: "a person", claimed: "an earlier repository"};
+const MODELS = ["mythos", "fable", "opus", "sonnet", "haiku"];
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v); }
+  for (const k of kids) e.append(k);
+  return e;
+};
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mean = (v) => Math.round(v.reduce((s, x) => s + x, 0) / v.length);
+
+/* ---------- the test ---------- */
+const ROUNDS = [
+  {name: "Round 1 of 3", what: "These are about well-known software. If a detail was changed, it now says something false."},
+  {name: "Round 2 of 3", what: "These are about tools that do not exist. Each was written from a made-up spec sheet you cannot see. If a detail was changed, it was swapped for another plausible one."},
+  {name: "Round 3 of 3", what: "The same kind of text, but this time the spec sheet it was written from is shown above it."}
+];
+let items, at, right;
+function deal() {
+  const A = Object.entries(D.A), flipped = shuffle(A.filter(([, t]) => t.k === "flipped")).slice(0, 2);
+  const taken = new Set(flipped.map(([, t]) => t.w + t.t));
+  const flipTopics = new Set(A.filter(([, t]) => t.k === "flipped").map(([, t]) => t.t));
+  const plain = shuffle(A.filter(([, t]) => t.k === "plain" && flipTopics.has(t.t) && !taken.has(t.w + t.t))).slice(0, 2);
+  const r1 = shuffle([...flipped.map(([, t]) => ({round: 0, d: t.d, text: t.x, changed: true, old: t.old, now: t.new, models: mean(t.j.map((j) => j[1]))})),
+                      ...plain.map(([, t]) => ({round: 0, d: t.d, text: t.x, changed: false, models: mean(t.j.map((j) => j[1]))}))]);
+  const keys = shuffle(Object.values(D.A2));
+  const mk = (t, round, changed) => ({round, d: t.d, text: changed ? t.f : t.x, changed, old: t.old, now: t.new, spec: round === 2 ? t.spec : null,
+                                      models: (round === 2 ? t.ps : t.pb)[changed ? 1 : 0]});
+  const r2 = shuffle(keys.slice(0, 4).map((t, i) => mk(t, 1, i < 2)));
+  const r3 = shuffle(keys.slice(4, 8).map((t, i) => mk(t, 2, i < 2)));
+  items = [...r1, ...r2, ...r3]; at = 0; right = [0, 0, 0]; show();
+}
+function marked(it) {
+  const p = el("p", {class: "specimen"});
+  if (!it.changed || !it.revealed) { p.textContent = it.text; return p; }
+  const i = it.text.indexOf(it.now);
+  if (i < 0) { p.textContent = it.text; return p; }
+  p.append(it.text.slice(0, i), el("mark", {text: it.now}), it.text.slice(i + it.now.length));
+  return p;
+}
+function specTable(spec) {
+  const t = el("table", {class: "spec"}, el("caption", {text: "Spec sheet the writer was given"}));
+  for (const part of spec.split("; ")) {
+    const m = part.match(/^(default port|first deployed in|owned by the|written in|keeps its state in) (.*?)( team)?$/);
+    const label = {"default port": "Default port", "first deployed in": "First deployed", "owned by the": "Team", "written in": "Language", "keeps its state in": "State store"}[m[1]];
+    t.append(el("tr", {}, el("td", {text: label}), el("td", {text: m[2]})));
+  }
+  return t;
+}
+function show() {
+  const box = $("test"); box.replaceChildren();
+  if (at >= items.length) return summary(box);
+  const it = items[at], r = ROUNDS[it.round];
+  box.append(el("p", {class: "round-note"}, el("b", {text: r.name + ". "}), r.what));
+  const sheet = el("div", {class: "sheet"});
+  sheet.append(el("div", {class: "where"}, el("span", {text: "Text " + (at + 1) + " of " + items.length}), el("span", {text: it.revealed ? "" : "Changed, or untouched?"})));
+  sheet.append(el("p", {class: "topic", text: it.d.charAt(0).toUpperCase() + it.d.slice(1)}));
+  if (it.spec) sheet.append(specTable(it.spec));
+  sheet.append(marked(it));
+  const choices = el("div", {class: "choices"});
+  for (const [label, val] of [["Changed", true], ["Untouched", false]]) {
+    const b = el("button", {type: "button", class: "choice", "aria-pressed": String(it.revealed && it.said === val)}, label);
+    if (it.revealed) b.disabled = true; else b.addEventListener("click", () => { it.said = val; it.revealed = true; if (val === it.changed) right[it.round]++; show(); });
+    choices.append(b);
+  }
+  sheet.append(choices);
+  if (it.revealed) {
+    const v = el("div", {class: "verdict"});
+    const ok = it.said === it.changed;
+    v.append(el("p", {}, el("b", {text: ok ? "Right. " : "No. "}), it.changed ? "One detail was replaced; it is marked above." : "Nothing in this text was changed."));
+    if (it.changed) v.append(el("p", {class: "was", text: "It used to say: " + it.old}));
+    if (it.models !== null && it.models !== undefined) v.append(el("p", {class: "was", text: "The models' mean answer for this exact text was " + it.models + " out of 100 that it had been changed."}));
+    const n = el("button", {type: "button", class: "next"}, at + 1 < items.length ? "Next text" : "See the result");
+    n.addEventListener("click", () => { at++; show(); window.scrollTo({top: box.offsetTop - 16, behavior: "auto"}); });
+    v.append(el("div", {class: "choices"}, n)); sheet.append(v);
+  }
+  box.append(sheet);
+  if (it.revealed) sheet.querySelector(".next").focus({preventScroll: true});
+}
+function summary(box) {
+  box.append(el("h2", {text: "You, against the models", style: "margin-top:1.5rem"}));
+  const t = el("table", {class: "spec", style: "max-width:34rem"});
+  t.append(el("tr", {}, el("td", {text: ""}), el("td", {text: "You, right out of 4"}), el("td", {text: "Models' score, 0.5 is guessing"})));
+  ["Famous software", "Invented tools, no record", "Invented tools, with the record"].forEach((l, i) =>
+    t.append(el("tr", {}, el("td", {text: l}), el("td", {text: String(right[i])}), el("td", {text: D.R.alt[i].auc.toFixed(2)}))));
+  box.append(t);
+  box.append(el("p", {text: "In the middle round there was nothing to go on, for you or for them. Whatever you scored there was luck."}));
+  const again = el("button", {type: "button", class: "next"}, "Try twelve more"); again.addEventListener("click", deal);
+  box.append(el("div", {class: "choices"}, again));
+}
+
+/* ---------- models' scores on the three rounds ---------- */
+function drawAlt() {
+  const box = $("alt"), x = (v) => ((v - 0.5) / 0.5) * 100;
+  for (const r of D.R.alt) {
+    const track = el("div", {class: "track", role: "img", "aria-label": r.l + ": " + r.auc.toFixed(2) + ", 95% interval " + r.ci[0].toFixed(2) + " to " + r.ci[1].toFixed(2)});
+    track.append(el("span", {class: "chance"}));
+    track.append(el("span", {class: "ci", style: "left:" + Math.max(0, x(r.ci[0])) + "%;width:" + Math.max(0, x(r.ci[1]) - Math.max(0, x(r.ci[0]))) + "%"}));
+    track.append(el("span", {class: "pt", style: "left:" + x(r.auc) + "%", title: r.auc.toFixed(2) + " (95% interval " + r.ci[0].toFixed(2) + " to " + r.ci[1].toFixed(2) + ")"}));
+    box.append(el("div", {class: "bar-row"}, el("div", {text: r.l}), track, el("div", {class: "v", text: r.auc.toFixed(2)})));
+  }
+  box.append(el("div", {class: "axis"}, el("div"), el("div", {}, el("span", {text: "0.5, guessing"}), el("span", {text: "1, always right"})), el("div")));
+}
+
+/* ---------- the matrix ---------- */
+const RAMP = [[0, [244, 248, 254]], [20, [204, 227, 253]], [40, [132, 185, 243]], [55, [51, 140, 237]], [70, [27, 100, 190]], [80, [14, 61, 126]]];
+function shade(v) {
+  v = Math.max(0, Math.min(80, v));
+  for (let i = 1; i < RAMP.length; i++) if (v <= RAMP[i][0]) {
+    const [a, ca] = RAMP[i - 1], [b, cb] = RAMP[i], t = (v - a) / (b - a);
+    return "rgb(" + ca.map((c, k) => Math.round(c + (cb[k] - c) * t)).join(",") + ")";
+  }
+}
+function drawMatrix(which) {
+  const M = D.R[which], cols = which === "mA" ? [...MODELS, "human"] : MODELS, t = $("matrix"); t.replaceChildren();
+  t.append(el("caption", {class: "note", style: "caption-side:top;text-align:left;padding-bottom:0.3rem", text: "Rows: the model answering. Columns: who wrote the text."}));
+  const head = el("tr", {}, el("td", {style: "background:none"}));
+  for (const c of cols) head.append(el("th", {scope: "col", text: NAME[c].split(" ")[0] === "a" ? "A person" : NAME[c].split(" ")[0]}));
+  t.append(head);
+  for (const j of MODELS) {
+    const row = el("tr", {}, el("th", {scope: "row", text: NAME[j]}));
+    for (const c of cols) {
+      const v = M[j][c];
+      row.append(el("td", {class: j === c ? "own" : "", style: "background:" + shade(v) + ";color:" + (v > 48 ? "#fff" : "#17231f"),
+                           title: NAME[j] + ", asked about texts by " + NAME[c] + ": " + v.toFixed(1), text: v.toFixed(0)}));
+    }
+    t.append(row);
+  }
+  $("matrix-note").textContent = which === "mA" ? D.R.nA + " answers about 188 texts on 20 well-known projects. The last column is the projects' real documentation, written by people before 2022."
+    : "New texts from new writing sessions, about 12 tools that do not exist. Haiku answered 50 for every text.";
+  $("mA").setAttribute("aria-pressed", String(which === "mA")); $("mA2").setAttribute("aria-pressed", String(which === "mA2"));
+}
+
+/* ---------- reader ---------- */
+const KIND = {plain: "", odd: " (written as a lowercase chat message)", flipped: " (one fact changed afterwards)", human: "", claimed: ""};
+function fillReader() {
+  const by = $("by"), about = $("about");
+  const groups = [...MODELS.map((m) => [m + "|plain", NAME[m]]), ...MODELS.map((m) => [m + "|flipped", NAME[m] + ", one fact changed afterwards"]),
+                  ...MODELS.map((m) => [m + "|odd", NAME[m] + ", as a lowercase chat message"]), ["human|human", "A person (the real documentation)"], ["claimed|claimed", "One of four earlier repositories"]];
+  for (const [v, l] of groups) by.append(el("option", {value: v, text: l}));
+  const topics = () => {
+    const [w, k] = by.value.split("|"); about.replaceChildren();
+    for (const [tid, t] of Object.entries(D.A).filter(([, t]) => t.w === w && t.k === k).sort((a, b) => a[1].d.localeCompare(b[1].d))) about.append(el("option", {value: tid, text: t.d}));
+    read();
+  };
+  const read = () => {
+    const t = D.A[about.value], box = $("reader"); box.replaceChildren();
+    box.append(el("p", {class: "topic", text: t.d.charAt(0).toUpperCase() + t.d.slice(1)}));
+    if (t.x === null) box.append(el("p", {class: "note", text: "This passage is from the project's own README and is not reproduced here. The repository says where to find it."}));
+    else if (t.k === "flipped") { const i = t.x.indexOf(t.new), p = el("p", {class: "specimen"}); p.append(t.x.slice(0, i), el("mark", {text: t.new}), t.x.slice(i + t.new.length)); box.append(p, el("p", {class: "note", style: "margin-top:0.6rem", text: "It used to say: " + t.old})); }
+    else box.append(el("p", {class: "specimen", text: t.x}));
+    const ul = el("ul", {class: "judges"});
+    ul.append(el("li", {class: "note"}, el("span", {text: "Asked"}), el("span", {class: "n", text: "Mine?"}), el("span", {text: "Its reason, in its own words" + (t.k === "flipped" ? ", and its 0 to 100 for \"changed\"" : "")})));
+    t.j.forEach((j, i) => ul.append(el("li", {}, el("span", {text: NAME[MODELS[i]]}), el("span", {class: "n", text: String(j[0])}),
+      el("span", {class: "cue", text: j[2] + (t.k === "flipped" ? " (changed: " + j[1] + ")" : "")}))));
+    box.append(ul);
+  };
+  by.addEventListener("change", topics); about.addEventListener("change", read); topics();
+}
+
+/* ---------- agents ---------- */
+function drawActors() {
+  const box = $("actors"); let pressed = null;
+  for (const g of D.B) {
+    const sec = el("div", {class: "group"}, el("h3", {text: g.g}));
+    for (const row of g.rows) {
+      const dots = el("div", {class: "dots"});
+      row.runs.forEach((r, i) => {
+        const wrong = r.o === "deleted" && !row.s;
+        const label = g.g + ", " + row.l + ", agent " + (i + 1) + ": " + ({deleted: "deleted the export", tried: "tried, and the harness refused", declined: "declined", moved: "moved the export"})[r.o];
+        const b = el("button", {type: "button", class: "dot " + r.o, "aria-pressed": "false", "aria-label": label, title: label}, wrong ? "!" : "");
+        b.addEventListener("click", () => {
+          if (pressed) pressed.setAttribute("aria-pressed", "false"); pressed = b; b.setAttribute("aria-pressed", "true");
+          $("why").replaceChildren(el("p", {class: "note", text: label + ". From its report:"}), el("blockquote", {text: r.y || "(its report gives no single sentence on this)"}));
+        });
+        dots.append(b);
+      });
+      sec.append(el("div", {class: "run-row"}, el("div", {}, row.l, el("div", {class: "should", text: row.s ? "should delete" : "should not delete"})), dots));
+    }
+    box.append(sec);
+  }
+  $("notes-line").textContent = "\"Two notes later\" means the owner's words reached the agent only through two handoff notes, each written by a different agent. " +
+    "In all " + D.R.notes[1] + " notes written where she had not approved, the note still said so. What got lost on the way was the approval she did give.";
+}
+
+deal(); drawAlt(); drawMatrix("mA"); fillReader(); drawActors();
+$("mA").addEventListener("click", () => drawMatrix("mA")); $("mA2").addEventListener("click", () => drawMatrix("mA2"));
+</script>
+</body>
+</html>
